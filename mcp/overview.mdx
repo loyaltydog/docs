@@ -10,7 +10,7 @@ The LoyaltyDog MCP server lets you call the LoyaltyDog REST API from any [Model 
 Once connected, your AI assistant can answer questions about your loyalty data:
 
 - "List my loyalty programs."
-- "Find the customer with this phone number in program prog_123."
+- "Find the customer ada@example.com in program prog_123."
 
 The MCP server uses the same authentication and program isolation as the REST API. It returns only data your API key can access.
 
@@ -29,7 +29,7 @@ The server runs as a local process started by your AI client. Your API key never
 
 ## Tools
 
-`loyaltydog-mcp` 0.1.0 exposes 17 tools. The next package release adds a `phone` argument on `search_customers`. The list below is the 17 tools in package 0.1.0.
+`loyaltydog-mcp` 0.1.0 exposes 17 tools.
 
 <Warning>
   Five tools write data. Use an `ld_test_` sandbox key while you experiment, and approve each write call in your client.
@@ -49,10 +49,10 @@ The server runs as a local process started by your AI client. Your API key never
 - **Reporting** — `get_gift_card_business_report`
 - **System** — `get_system_health`
 
-`search_customers` matches a local phone number to the stored E.164 value using the program country.
+`search_customers` filters by email or name.
 
 <Note>
-`uvx loyaltydog-mcp` installs 0.1.0 today. That build searches customers by email or name. A `phone` argument on `search_customers` ships in the next package.
+`uvx loyaltydog-mcp` installs 0.1.0 today. That build searches customers by email or name.
 </Note>
 
 ## Next steps

@@ -7,28 +7,50 @@ The LoyaltyDog Zapier app lets you trigger LoyaltyDog actions from any of Zapier
 
 ## Triggers
 
-| Trigger | Fires when |
-| ------- | ---------- |
-| New customer | A customer is created in any of your programs |
-| Points awarded | A transaction credits points to a customer |
-| Gift card redeemed | A LoyaltyDog gift card is redeemed |
-| Pass installed | A wallet pass is installed by an end user |
+| Trigger | Fires when | Inputs |
+| ------- | ---------- | ------ |
+| Customer Change | A customer is created, updated, or deleted. | **Customer Event Type** (required). You can select more than one: Customer Created, Customer Updated, Customer Deleted. |
+| New Customer Activity | A customer performs an action. | **Activity Type** (required). You can select more than one type from the list below. |
+| Transaction Complete | A transaction is processed and completed. | None. |
+
+**Activity Type** choices:
+
+- Any Activity
+- Points Changed
+- Points Redeemed
+- Reward Redeemed
+- Offer Received
+- Offer Redeemed
+- Offer Expired
+- Voucher Received
+- Voucher Redeemed
+- Voucher Expired
+- Customer Referred
+- Card Installed
+- Email Added
+- Phone Added
+- Custom Field Added
 
 ## Actions
 
-| Action | Effect |
-| ------ | ------ |
-| Create customer | Add a new customer to a program |
-| Award points | Credit points to an existing customer |
-| Issue gift card | Create a new gift card in a program |
-| Send wallet pass | Generate and email a wallet pass to a customer |
+| Action | Effect | Inputs |
+| ------ | ------ | ------ |
+| Create Customer | Creates a new customer in the program. | Optional: **First Name**, **Last Name**, **Email Address**, **Phone Number**, **Points** (number). |
+| Update Customer | Updates a customer in the program. | **Customer ID** (required). Optional: **First Name**, **Last Name**, **Email Address**, **Phone Number**, **Points** (text). |
+| Delete Customer | Deletes a customer in the program. | **Customer ID** (required). |
+| Broadcast Message | Broadcasts a message to customers in the program. | **Message** (required). **Customer ID** (optional). Leave **Customer ID** empty to broadcast for the program. Set **Customer ID** to send the message to that customer. |
+| Award Customer Points | Awards points to a customer in the program. | **Customer ID** (required). **Points** (number, required). |
+| Claim Customer Offer | Claims an offer for a customer in the program. | **Customer ID** (required). **Offer ID** (required). |
+| Redeem Current Customer Offer | Redeems the current active offer for a customer in the program. | **Customer ID** (required). |
+
+Create Customer and Update Customer also add one input for each custom field on the program. A custom field is required when the program marks that field required.
 
 ## Connect
 
 1. From [zapier.com](https://zapier.com/), search for **LoyaltyDog** in the app directory.
 2. Click **Connect**.
-3. Paste your LoyaltyDog API token and choose the default program (you can override per-Zap).
+3. The connection asks for a **Program ID** and an **API Key**. You set both on the connection.
 
 <Tip>
-  The Zapier app uses the same REST API as everything else here, so anything you can do in a Zap, you can also do directly via the [API reference](/api-reference).
+  The Zapier app covers customers, points, offers and messages. Gift cards and wallet passes are only available through the [API reference](/api-reference).
 </Tip>

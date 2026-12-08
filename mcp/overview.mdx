@@ -29,7 +29,7 @@ The server runs as a local process started by your AI client. Your API key never
 
 ## Tools
 
-`loyaltydog-mcp` 0.1.0 exposes 17 tools. The next package release adds a `phone` argument on `search_customers`. The list below is the 17 tools in package 0.1.0.
+The LoyaltyDog MCP server registers 19 tools.
 
 <Warning>
   Five tools write data. Use an `ld_test_` sandbox key while you experiment, and approve each write call in your client.
@@ -47,9 +47,11 @@ The server runs as a local process started by your AI client. Your API key never
 - **Wallet passes** — `list_passes`, `get_pass`, `regenerate_pass` (write)
 - **Gift cards** — `list_gift_cards`, `get_gift_card`, `get_gift_card_transactions`, `issue_gift_card` (write), `redeem_gift_card` (write)
 - **Reporting** — `get_gift_card_business_report`
+- **WordPress** — `get_wordpress_eligible_awards`
+- **Square** — `get_square_health`
 - **System** — `get_system_health`
 
-`search_customers` matches a local phone number to the stored E.164 value using the program country.
+`search_customers` filters by email or name.
 
 <Note>
 `uvx loyaltydog-mcp` installs 0.1.0 today. That build searches customers by email or name. A `phone` argument on `search_customers` ships in the next package.

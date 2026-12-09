@@ -3,9 +3,15 @@ title: "Zapier"
 description: "No-code automations between LoyaltyDog and thousands of other apps."
 ---
 
-The LoyaltyDog Zapier app lets you trigger LoyaltyDog actions from any of Zapier's 6,000+ supported apps — and vice versa — without writing code.
+The LoyaltyDog Zapier app, version 1.1.0, lets you trigger LoyaltyDog actions from any of Zapier's 6,000+ supported apps — and vice versa — without writing code.
+
+<Note>
+  The Zapier app's interface and field labels are in English only.
+</Note>
 
 ## Triggers
+
+Triggers subscribe to LoyaltyDog [webhooks](/guides/webhooks). You choose the events when you set up the Zap.
 
 | Trigger | Fires when | Inputs |
 | ------- | ---------- | ------ |
@@ -27,9 +33,18 @@ The LoyaltyDog Zapier app lets you trigger LoyaltyDog actions from any of Zapier
 - Voucher Expired
 - Customer Referred
 - Card Installed
+- Card Scanned
 - Email Added
 - Phone Added
 - Custom Field Added
+
+## Searches
+
+| Search | Finds | Inputs |
+| ------ | ----- | ------ |
+| Find Customer | A customer by email, phone, or keyword. | **Email**, **Phone**, and **Keyword**. Enter at least one. **Keyword** is a name, card, or other keyword. |
+| Find Customer Activity | Customer activities in a date range. | **Start Date**, **End Date**, and **Customer ID**. All are optional. Leave **Customer ID** empty to search the whole program. |
+| Find Transaction | Transactions in a date range. | **Start Date**, **End Date**, and **Customer ID**. All are optional. Leave **Customer ID** empty to search the whole program. |
 
 ## Actions
 
@@ -44,6 +59,12 @@ The LoyaltyDog Zapier app lets you trigger LoyaltyDog actions from any of Zapier
 | Redeem Current Customer Offer | Redeems the current active offer for a customer in the program. | **Customer ID** (required). |
 
 Create Customer and Update Customer also add one input for each custom field on the program. A custom field is required when the program marks that field required.
+
+## Example
+
+1. Start the Zap with **New Customer Activity** and set **Activity Type** to **Card Scanned**.
+2. Use **Find Customer** with **Email**, **Phone**, or **Keyword** when the Zap needs the customer record.
+3. Use **Award Customer Points** with that **Customer ID** and **Points**.
 
 ## Connect
 

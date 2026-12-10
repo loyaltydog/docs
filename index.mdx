@@ -5,7 +5,7 @@ description: "Build loyalty programs, gift cards, and wallet passes on top of th
 
 LoyaltyDog is a multi-tenant platform for running loyalty programs, gift cards, and mobile wallet passes. This site is for developers integrating with the LoyaltyDog REST API, our MCP server, or one of our partner integrations.
 
-<CardGroup cols={2}>
+<Columns cols={2}>
   <Card title="Quickstart" icon="rocket" href="/quickstart">
     Make your first authenticated API call in under five minutes.
   </Card>
@@ -21,11 +21,11 @@ LoyaltyDog is a multi-tenant platform for running loyalty programs, gift cards, 
   <Card title="Integrations" icon="plug" href="/integrations/overview">
     Shopify, WordPress, Square, Clover, Eposnow, Zapier, and custom integrations.
   </Card>
-</CardGroup>
+</Columns>
 
 ## What's in the platform
 
-<CardGroup cols={2}>
+<Columns cols={2}>
   <Card title="Loyalty programs" icon="award">
     Points, tiers, rewards, custom fields, and program-scoped customers.
   </Card>
@@ -41,12 +41,12 @@ LoyaltyDog is a multi-tenant platform for running loyalty programs, gift cards, 
   <Card title="Webhooks" icon="bell">
     Real-time event delivery for transactions, redemptions, and lifecycle events.
   </Card>
-</CardGroup>
+</Columns>
 
 ## Getting an API key
 
 The LoyaltyDog API uses bearer-token authentication. Create a dashboard [API Key](https://app.loyalty.dog/account/appkeys) (JWT). `POST /appkeys` is dashboard-only and still mints JWTs — there is no public hashed-key issuance API.
 
-<Tip>
+<Check>
   Already have a key? Jump straight to the [Quickstart](/quickstart) or the [Authentication](/authentication) guide.
-</Tip>
+</Check>

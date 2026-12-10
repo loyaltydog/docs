@@ -88,6 +88,6 @@ A request that trips any of these limits still gets the same neutral `200` — n
 - **Customer not created** — Ensure the WooCommerce customer has an email address; LoyaltyDog dedupes on email.
 - **Merchant never received a new activation code** — `POST /v2/wordpress/resend-activation` always returns `200`, even when nothing was sent (unknown email, or the per-email/per-program rate limit was already spent). Confirm the merchant's email matches the one on their LoyaltyDog account, and check spam/junk folders before assuming the request failed.
 
-<Tip>
+<Check>
   Awards listed by `GET /v2/wordpress/ui/eligible-awards` are claimed with `POST /v2/wordpress/ui/claim`, passing the award's `id` as `offer_id`.
-</Tip>
+</Check>

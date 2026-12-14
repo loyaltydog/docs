@@ -152,6 +152,12 @@
             "pages": [
               "merchant-help/billing/account-and-billing"
             ]
+          },
+          {
+            "group": "Contact support",
+            "pages": [
+              "merchant-help/contact-support"
+            ]
           }
         ]
       }

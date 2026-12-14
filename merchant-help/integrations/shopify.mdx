@@ -3,28 +3,24 @@ title: "Shopify"
 description: "Connect a Shopify store so orders earn points in your LoyaltyDog programme."
 ---
 
-The LoyaltyDog Shopify app connects your store to one programme. Customers and completed orders sync into that programme. Refunds and cancellations are reflected in the balance. You can also issue a wallet pass so the same customer is recognised in store.
+The LoyaltyDog Shopify app connects your store to one programme through Shopify sign-in. Customers and completed orders sync into that programme. Refunds and cancellations are reflected in the balance. You can also issue a wallet pass so the same customer is recognised in store.
 
 <Steps>
   <Step title="Install the app">
     In Shopify admin, install **LoyaltyDog** and approve the access it requests.
   </Step>
-  <Step title="Connect the store">
-    In the app settings, paste your LoyaltyDog API token and select the programme for this store. The same fields are listed on the [Shopify](/integrations/shopify) developer page.
+  <Step title="Sign in with Shopify">
+    Finish the connection by signing in with Shopify. There is no LoyaltyDog API token to paste.
   </Step>
   <Step title="Confirm the store in the dashboard">
-    Sign in to the [LoyaltyDog dashboard](https://dash.loyalty.dog/auth/login). After that connection is saved, the store appears under **Shopify** in the sidebar.
+    Sign in to the [LoyaltyDog dashboard](https://dash.loyalty.dog/auth/login). After the store is connected, **Shopify** appears in the sidebar. Open it for **Settings**, **Actions**, **Offers**, and **Widget**.
   </Step>
   <Step title="Use the same programme">
-    Points, offers, and the pass are managed on the programme, in **Programmes** and **Offers**. A customer is matched by email address, so the Shopify customer needs an email address.
+    Points follow the programme's **Conversion Ratio**. Offers and the pass are managed in **Programmes** and **Offers**. A customer is matched by email address, so the Shopify customer needs an email address.
   </Step>
 </Steps>
 
-{/* VERIFY: the in-app labels for the API token and programme picker. Those two fields are on the published developer page. A search of loyaltydog-shopify did not turn up the same labels. */}
-
-The first order can create the LoyaltyDog customer. Points follow the rules on the programme.
-
-{/* VERIFY: whether the Shopify app still has its own points-per-currency override and an "issue a wallet pass" switch. The developer page describes both. This merchant page does not repeat those controls until they are confirmed in the current Shopify app. */}
+The first order can create the LoyaltyDog customer.
 
 <Check>
   Developers who need API details can read [Shopify](/integrations/shopify) in the developer documentation. Day-to-day offers and points stay in this merchant help.

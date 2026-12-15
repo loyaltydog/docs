@@ -1,0 +1,41 @@
+---
+title: "Set the points ratio"
+description: "Choose how many points a customer earns for each currency unit."
+---
+
+The points ratio is how many points you award for each unit of currency spent. One point per £1, or per one unit of another currency, is a common starting point. You can change it later.
+
+Points are stored as whole numbers. The programme's **Rounding Mode** decides how a part-point is handled: **Round to nearest integer**, **Always round down**, or **Always round up**. You can round the amount spent first and then multiply, or multiply first and then round.
+
+## In the LoyaltyDog dashboard
+
+Open **Programmes**, select the programme, and click **Configure**. Open the **Advanced** tab.
+
+**Conversion Type** is either **Use simple conversion ratio** or **Use tiers configuration**.
+
+For a single rate, set **Conversion Ratio**. The help text is **Points per currency unit**. Save with **Save Advanced Settings**.
+
+Tiers give a different **Points per currency unit** between a **From** and **To** points balance. **Benefits** are a separate way to give a group of customers their own **Conversion Ratio**.
+
+**Point Rules** can award a different rate for named categories or products, a date range, or selected locations. Open **Programmes**, select the programme, click **Configure**, then the **Rules** tab. **Price Rules** and **Point Rules** are in a dropdown. Leave locations blank to apply the rule everywhere.
+
+## On Epos Now
+
+You can set the same **Conversion Ratio** in the Epos Now back office. The LoyaltyDog menu there is **Configuration**, **Push Notification**, and **Rules Management**. The page heading is **Configurations**, with an **Advanced settings** link. **Conversion Ratio** again means **Points per currency unit**. **Use Stamp system** awards points from product quantity instead.
+
+{/* VERIFY: the Epos Now App Store clicks that open LoyaltyDog setup (App Store, My Apps, and Set Up on the LoyaltyDog tile). Those labels are from the November 2025 help article. They are Epos Now's own screens. Once the LoyaltyDog configuration screen is open, the menu is Configuration, Push Notification, and Rules Management, the heading is Configurations, and Advanced settings is a link on that page. */}
+
+## Worked example
+
+The figures below are a worked example. Change them to match your shop.
+
+| Conversion ratio | Spend | Points |
+| --- | --- | --- |
+| 1 | £10 | 10 |
+| 10 | £10 | 100 |
+
+A customer who spends points at the till is using a **Price Rule**, which is separate from this earning rate. A price rule sets a monetary value so members can put points towards the bill. Its own **Conversion Ratio** is also **Points per currency unit**, and it is the value of the points when they are spent. Open it from **Configure**, then the **Rules** tab, then **Price Rules** in the dropdown. The page says members can use points as part of full payment for goods at the till.
+
+<Check>
+  Set one earning rate before the first offer, so staff can explain how quickly a customer will reach it.
+</Check>

@@ -1,0 +1,36 @@
+---
+title: "WooCommerce"
+description: "Install the LoyaltyDog plugin and connect a WooCommerce store with an activation key."
+---
+
+The LoyaltyDog plugin connects a WooCommerce store to one programme. Orders earn points when they reach the status you use for awarding. Customers see their balance and rewards in **My Account**, and on the cart and checkout pages. They can claim an eligible reward or spend points there when spending points is turned on for the programme.
+
+The plugin needs WordPress, WooCommerce, and a LoyaltyDog programme. Points are calculated in LoyaltyDog.
+
+## Install and connect
+
+<Steps>
+  <Step title="Install the plugin">
+    In WordPress admin, upload the LoyaltyDog 2.5.3 plugin zip and activate it. WooCommerce should already be active. The copy in the WordPress plugin directory is version 1.3.5 and uses a different setup screen, so these steps are for the 2.5.3 zip.
+  </Step>
+  <Step title="Paste the activation key">
+    The setup wizard opens after you activate the plugin. You can also open **LoyaltyDog** → **Dashboard**. Paste the **Activation key** from the LoyaltyDog email, then click **Activate** in the wizard, or **Activate LoyaltyDog** on the dashboard. The plugin exchanges that key for the connection to your programme.
+  </Step>
+  <Step title="Set the programme">
+    In the [dashboard](https://dash.loyalty.dog/auth/login), set earning rules and offers. The WordPress plugin readme points programme setup at `https://dash.loyalty.dog`.
+  </Step>
+</Steps>
+
+A customer is matched by email address. The first qualifying order creates their LoyaltyDog record if they are not already a member.
+
+Logged-in customers open **My Account** and the **Loyalty Program** section to see points and rewards. The plugin can also show a widget on the shop, cart, and checkout. Place that widget with the LoyaltyDog block, an Elementor widget, or the `loyaltydog_widget` shortcode.
+
+If the activation email never arrived, the plugin can ask LoyaltyDog to send another code to the account email. The reply is the same whether or not that email is on an account.
+
+## Refunds
+
+Refunding products adjusts the points for that part of the order. Refunding only shipping or fees does not move points. A refund entered as an amount, with no product lines, does not move points until nothing is left to refund.
+
+<Check>
+  Connection details for developers are on [WordPress / WooCommerce](/integrations/wordpress). That page is the technical reference. This page is the shop setup.
+</Check>

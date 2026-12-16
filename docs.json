@@ -104,6 +104,62 @@
           "source": "openapi.public.json",
           "directory": "api-reference"
         }
+      },
+      {
+        "tab": "Merchant Help",
+        "icon": "life-buoy",
+        "groups": [
+          {
+            "group": "Getting started",
+            "pages": [
+              "merchant-help/overview",
+              "merchant-help/getting-started/what-is-loyaltydog",
+              "merchant-help/getting-started/programme-types",
+              "merchant-help/getting-started/sign-in",
+              "merchant-help/getting-started/how-customers-join",
+              "merchant-help/getting-started/replace-a-lost-pass"
+            ]
+          },
+          {
+            "group": "Programmes & points",
+            "pages": [
+              "merchant-help/programmes/rewards",
+              "merchant-help/programmes/create-an-offer",
+              "merchant-help/programmes/points-ratio",
+              "merchant-help/programmes/terms"
+            ]
+          },
+          {
+            "group": "Wallet passes",
+            "pages": [
+              "merchant-help/wallet-passes/customise-your-pass",
+              "merchant-help/wallet-passes/scan-a-pass"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "merchant-help/integrations/shopify",
+              "merchant-help/integrations/woocommerce",
+              "merchant-help/integrations/epos-now",
+              "merchant-help/integrations/epos-now-till-icon",
+              "merchant-help/integrations/epos-now-award-points",
+              "merchant-help/integrations/epos-now-redeem"
+            ]
+          },
+          {
+            "group": "Billing & account",
+            "pages": [
+              "merchant-help/billing/account-and-billing"
+            ]
+          },
+          {
+            "group": "Contact support",
+            "pages": [
+              "merchant-help/contact-support"
+            ]
+          }
+        ]
       }
     ],
     "global": {

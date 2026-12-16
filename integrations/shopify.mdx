@@ -1,38 +1,102 @@
 ---
 title: "Shopify"
-description: "Connect a Shopify storefront to LoyaltyDog."
+description: "Connect a Shopify store to a LoyaltyDog program with Shopify sign-in."
 ---
 
-The LoyaltyDog Shopify app syncs customers and orders from your Shopify storefront into your LoyaltyDog loyalty program in real time.
+The LoyaltyDog Shopify app connects a store with Shopify sign-in. After the shop is connected, it appears under **Shopify** in the LoyaltyDog dashboard. The shop page has **Settings**, **Actions**, **Offers**, and **Widget**.
 
 ## What it does
 
-- Creates a LoyaltyDog customer record the first time a Shopify customer places an order.
-- Awards loyalty points on order completion, based on rules you configure in your program.
-- Optionally issues a wallet pass to the customer for in-store recognition.
-- Mirrors refunds and cancellations back to the loyalty program.
+- Creates a LoyaltyDog customer when Shopify sends a customer create or update, when an order includes a customer LoyaltyDog can enroll, or when a signed-in Shopify customer opens the rewards widget. An existing customer is matched on email or phone.
+- Creates a wallet pass with the customer. The rewards widget shows **Your points card** and opens the pass link. Point changes update that pass.
+- Awards points on orders whose financial status is in **Reward customers when the financial status is one of**. The default status is **Paid**.
+- Deducts those points when the financial status is in **Cancel rewards when the financial status is one of**. The default status is **Refunded**. **Voided** and **Partially refunded** are available and are off until you select them.
+- Uses the program **Conversion Ratio** for order points. Set that rate on the program.
 
-## Install
+A customer is enrolled when their Shopify state is enabled, or when Shopify records the signup as Point of Sale. If the program has **Only sync customers who have an email or phone number** turned on, a Shopify customer with neither is skipped.
 
-1. Sign in to your Shopify admin.
-2. Visit the LoyaltyDog app listing (link available from [loyalty.dog/support](https://loyalty.dog/support/)).
-3. Click **Install** and approve the scopes.
-4. In the app's settings page, paste your LoyaltyDog **API token** and select the target **program**.
+## Install and connect
 
-## Configuration
+<Steps>
+  <Step title="Install the LoyaltyDog app">
+    In Shopify admin, install **LoyaltyDog**. Shopify opens the LoyaltyDog dashboard for that shop. If the page has no shop yet, enter **Your Shopify store** (for example `your-awesome-shop.myshopify.com`) and click **Install**.
+  </Step>
+  <Step title="Sign in to LoyaltyDog">
+    On **Install LoyaltyDog**, choose **Continue with your Shopify email**, **Connect to existing account**, or **Connect to \{name\} (\{email\})**. That last button appears when you are already signed in, and it shows that account's name and email. **Connect to existing account** asks for **Email address** and **Password**, then **Login and continue**.
+  </Step>
+  <Step title="Approve Shopify access">
+    Shopify asks you to approve access for the shop. Approve the app charge if Shopify asks for it. The dashboard then opens the shop. If the shop page shows **Incomplete application charge**, click **Active charge**.
+  </Step>
+  <Step title="Choose the program">
+    Open the shop under **Shopify** in the sidebar. On **Settings**, choose **Loyalty Program** and click **Save Settings**. You cannot change the program after it is saved. A program already linked to another shop cannot be selected. **Sync all Shopify customers** copies existing Shopify customers into the program.
+  </Step>
+  <Step title="Turn on the rewards widget">
+    App embed blocks stay off after install. On the shop page, click **Activate widget**, then turn the LoyaltyDog app embed on in the Shopify theme editor. On **Widget**, turn on **Show the Rewards button on the Online Store**.
+  </Step>
+</Steps>
 
-| Setting | Required | Description |
-| ------- | -------- | ----------- |
-| API token | Yes | Bearer token for your LoyaltyDog merchant account |
-| Program ID | Yes | The LoyaltyDog program orders should award points to |
-| Points-per-dollar | No | Override the program default for this storefront |
-| Issue wallet pass on signup | No | Send the customer an Apple/Google Wallet pass after their first order |
+## Settings
+
+**Settings** controls which orders earn points and which program receives them.
+
+| Setting | What it does |
+| ------- | ------------ |
+| **Loyalty Program** | Program that receives customers and orders. Required for orders, offers, and the widget customer. Saved once. |
+| **Reward customers when the financial status is one of** | Statuses that award points. Default is **Paid**. You can also select **Pending**, **Authorized**, **Partially paid**, **Partially refunded**, **Refunded**, **Voided**, and **Fulfilled**. |
+| **Cancel rewards when the financial status is one of** | Statuses that deduct the points for that order. Default is **Refunded**. The same status list is available. |
+| **Reward customers for shopping** | **Online and in-store (POS)** (default), **Shop Online only**, or **In-store only (POS)**. |
+| **Total** | Always included in the amount that earns points. |
+| **Exclude coupon discounts used** | Off by default. Off subtracts coupon amounts before points are calculated. On leaves those amounts in the total. |
+| **Exclude taxes** | Off by default, so tax is included. On leaves tax out. |
+| **Exclude shipping** | Off by default, so shipping is included. On leaves shipping out. |
+
+Order points use the program **Conversion Ratio**. When the program uses levels, the customer's level **Conversion Ratio** is used. When the program uses tiers, the customer's tier ratio is used. An active point rule for Shopify uses its own **Conversion Ratio** when that ratio is higher, unless **Ignore customer conversion ratio even it is higher ratio (including program conversion ratio and benefit ratio)** is on.
+
+Every status in the award list or the cancel list, including **Fulfilled**, is checked against the order's financial status and its fulfillment status. A status matches when it equals either field.
+
+## Actions
+
+**Actions** awards extra points on top of order points. Each action has **Active** and **Points awarded**. Actions are off until you turn **Active** on.
+
+| Action | Extra fields | When points are awarded |
+| ------ | ------------ | ----------------------- |
+| **Sign Up** | None | Once, when the Shopify customer is created or linked. |
+| **Place first order** | None | Once, on the first order that awards points. |
+| **Like on Facebook** | **Facebook page URL** | When the signed-in customer uses the action in the rewards widget. |
+| **Share to Facebook** | **URL to share** | When the signed-in customer uses the action in the rewards widget. |
+| **Follow on Twitter** | **Twitter username** | When the signed-in customer uses the action in the rewards widget. |
+| **Share to Twitter** | **URL to share**, **Message** | When the signed-in customer uses the action in the rewards widget. |
+| **Follow on Instagram** | **Instagram username** | When the signed-in customer uses the action in the rewards widget. |
+
+Facebook, Twitter, and Instagram are groups on the **Actions** tab. **Like on Facebook** and **Share to Facebook** sit under **Facebook**. **Follow on Twitter** and **Share to Twitter** sit under **Twitter**. **Follow on Instagram** sits under **Instagram**.
+
+## Offers
+
+**Offers** stays disabled until a program is saved. It lists that program's offers and whether each one combines with **Order Discounts**, **Product Discounts**, and **Shipping Discounts**. **Configure** edits those three options. **View** opens the offer on the program.
+
+## Widget
+
+**Widget** stays disabled until the shop has finished installing. **General** includes:
+
+- **Show the Rewards button on the Online Store**
+- **Trigger mode**: **Default**, or **Manual (Advance user)**. Manual hides the launcher. You can open the panel from the `LoyaltyDog` JavaScript methods.
+- **Button position**, **Edge margin (px)**, and the launcher size, color, text, and icon fields
+- **Enable pulse animation when active offer available**
+
+**Widget Theme** sets the panel, card, banner, button, and type styles. **Widget Text** sets the strings the widget shows, including **Your points card** and the wallet-pass line under it. The defaults are **Your points card** and **View and add it to your wallet**.
 
 ## Troubleshooting
 
-- **Orders aren't awarding points** — Confirm the API token is valid and that the program ID matches a program your token owns.
-- **Customer not created** — Make sure the Shopify customer has an email address; LoyaltyDog dedupes on email.
+- **The shop is missing from the sidebar** — Finish sign-in and Shopify approval. The **Shopify** group lists a shop after it is connected. A shop that is not initialized is shown in yellow.
+- **Orders are not awarding points** — Save a **Loyalty Program**. Check that the order's financial status is selected under **Reward customers when the financial status is one of**, and that **Reward customers for shopping** includes that channel. The order needs a Shopify customer LoyaltyDog can enroll.
+- **A refund or cancellation did not remove points** — **Refunded** is the only cancel status selected by default. Add **Partially refunded** or **Voided** when those are the statuses you want to deduct.
+- **The customer was not created** — In Shopify admin, enable customer accounts. The dashboard says to enable the **Customer Accounts** option when they are disabled. The Shopify customer also needs state enabled, unless the signup came from Point of Sale. With **Only sync customers who have an email or phone number** on, the customer needs an email or a phone number.
+- **The rewards button is missing** — Click **Activate widget** and enable the app embed in the theme editor. Turn on **Show the Rewards button on the Online Store**. **Manual (Advance user)** hides the launcher on purpose.
+- **Discount combination options are on the legacy API** — The shop is missing the `write_discounts` scope. Click **Re-authorize**.
+- **Reconnect Loyalty Dog** — Shopify stopped accepting the shop access token. The app can still be installed. Use **Reconnect Loyalty Dog** to grant a new token.
+- **You uninstalled the Loyalty Dog app** — Use **Reinstall Loyalty Dog** on the shop page.
+- **Incomplete application charge** — Click **Active charge** and approve it in Shopify before the shop can use full functionality.
 
 <Check>
-  Need a custom field synced from Shopify? Use the program's [custom fields](/api-reference) endpoints to define it, then map it in the app's settings.
+  After you connect, open **Shopify** in the dashboard sidebar and use **Settings**, **Actions**, **Offers**, and **Widget** on that shop.
 </Check>

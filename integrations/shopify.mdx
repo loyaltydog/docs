@@ -5,8 +5,6 @@ description: "Connect a Shopify store to a LoyaltyDog program with Shopify sign-
 
 The LoyaltyDog Shopify app connects a store with Shopify sign-in. After the shop is connected, it appears under **Shopify** in the LoyaltyDog dashboard. The shop page has **Settings**, **Actions**, **Offers**, and **Widget**.
 
-{/* VERIFY: loyaltydog/loyaltydog-shopify shopify.app.toml names the app LoyaltyDog and sets application_url to the dashboard. The repo does not contain a public Shopify App Store listing URL, so this page does not link one. */}
-
 ## What it does
 
 - Creates a LoyaltyDog customer when Shopify sends a customer create or update, when an order includes a customer LoyaltyDog can enroll, or when a signed-in Shopify customer opens the rewards widget. An existing customer is matched on email or phone.
@@ -24,7 +22,7 @@ A customer is enrolled when their Shopify state is enabled, or when Shopify reco
     In Shopify admin, install **LoyaltyDog**. Shopify opens the LoyaltyDog dashboard for that shop. If the page has no shop yet, enter **Your Shopify store** (for example `your-awesome-shop.myshopify.com`) and click **Install**.
   </Step>
   <Step title="Sign in to LoyaltyDog">
-    On **Install LoyaltyDog**, choose **Continue with your Shopify email**, **Connect to existing account**, or connect the LoyaltyDog account you are already signed in to. **Connect to existing account** asks for **Email address** and **Password**, then **Login and continue**.
+    On **Install LoyaltyDog**, choose **Continue with your Shopify email**, **Connect to existing account**, or **Connect to \{name\} (\{email\})**. That last button appears when you are already signed in, and it shows that account's name and email. **Connect to existing account** asks for **Email address** and **Password**, then **Login and continue**.
   </Step>
   <Step title="Approve Shopify access">
     Shopify asks you to approve access for the shop. Approve the app charge if Shopify asks for it. The dashboard then opens the shop. If the shop page shows **Incomplete application charge**, click **Active charge**.
@@ -52,11 +50,9 @@ A customer is enrolled when their Shopify state is enabled, or when Shopify reco
 | **Exclude taxes** | Off by default, so tax is included. On leaves tax out. |
 | **Exclude shipping** | Off by default, so shipping is included. On leaves shipping out. |
 
-{/* VERIFY: Exclude coupon discounts used is stored as the inverse of orderTotalRewardValueIncludeDiscounts, and that flag subtracts discounts when it is on. Exclude taxes and Exclude shipping match their labels. Confirm this sentence should stay in the public page. */}
-
 Order points use the program **Conversion Ratio**. When the program uses levels, the customer's level **Conversion Ratio** is used. When the program uses tiers, the customer's tier ratio is used. An active point rule for Shopify uses its own **Conversion Ratio** when that ratio is higher, unless **Ignore customer conversion ratio even it is higher ratio (including program conversion ratio and benefit ratio)** is on.
 
-**Fulfilled** is matched against the order fulfillment status. The other statuses are matched against the financial status.
+Every status in the award list or the cancel list, including **Fulfilled**, is checked against the order's financial status and its fulfillment status. A status matches when it equals either field.
 
 ## Actions
 
@@ -71,10 +67,6 @@ Order points use the program **Conversion Ratio**. When the program uses levels,
 | **Follow on Twitter** | **Twitter username** | When the signed-in customer uses the action in the rewards widget. |
 | **Share to Twitter** | **URL to share**, **Message** | When the signed-in customer uses the action in the rewards widget. |
 | **Follow on Instagram** | **Instagram username** | When the signed-in customer uses the action in the rewards widget. |
-
-{/* VERIFY: Celebrate a birthday is a real Actions row (Active, Points awarded), and the widget lists it. celebrate_customers_birthday_task returns immediately unless both is_production and is_staging are true, so this page does not say birthday points are awarded. */}
-
-{/* VERIFY: The rewards widget builds the Facebook like link from action.fbid. The dashboard field and the configure payload use username. This page names the dashboard label and does not say that URL is what the widget opens. */}
 
 Facebook, Twitter, and Instagram are groups on the **Actions** tab. **Like on Facebook** and **Share to Facebook** sit under **Facebook**. **Follow on Twitter** and **Share to Twitter** sit under **Twitter**. **Follow on Instagram** sits under **Instagram**.
 

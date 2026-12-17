@@ -5,7 +5,8 @@ tone_instructions: >-
   approved plan. Do not comment on prose style, wording, or formatting.
 reviews:
   auto_review:
-    enabled: true
+    # On-demand only (@coderabbitai review), per Haim, Dec 17 2026.
+    enabled: false
     drafts: false
     ignore_usernames:
       - "dependabot[bot]"

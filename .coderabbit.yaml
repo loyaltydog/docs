@@ -8,6 +8,8 @@ reviews:
     # On-demand only (@coderabbitai review), per Haim, Dec 17 2026.
     enabled: false
     drafts: false
+    # Re-review each new push once a review is underway.
+    auto_incremental_review: false
     ignore_usernames:
       - "dependabot[bot]"
       - "renovate[bot]"

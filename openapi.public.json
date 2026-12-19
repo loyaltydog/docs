@@ -9,7 +9,7 @@
       "url": "https://loyalty.dog/contact-us",
       "email": "support@loyalty.dog"
     },
-    "version": "1.0.2"
+    "version": "1.0.1"
   },
   "servers": [
     {
@@ -2235,111 +2235,13 @@
         }
       }
     },
-    "/v2/loyalty/programs/{programId}/rules": {
-      "get": {
-        "tags": [
-          "Loyalty"
-        ],
-        "summary": "List Loyalty Program Rules",
-        "description": "Read point, price, bundle, and deal rules for a program you own.\n\nReturns name, description, active, provider, and store ids only. Ratios, product targets, and prices are not included. Bundle rules are the discount rules.\n\n**Query parameters**:\n- `type`: optional filter, one of `point`, `price`, `bundle`, `deal`. An unknown value returns 400.\n\n**Scopes**: `ld_*` keys need `loyalty:read`. JWT app keys and legacy tokens are unchanged.\n\n**Status codes**:\n- 200: rule rows for this program\n- 400: `type` is not one of the four values\n- 404: program not found, or it belongs to another merchant",
-        "operationId": "list_loyalty_program_rules_v2_loyalty_programs__programId__rules_get",
-        "parameters": [
-          {
-            "name": "programId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "anyOf": [
-                {
-                  "$ref": "#/components/schemas/PydanticObjectId"
-                },
-                {
-                  "type": "string"
-                }
-              ],
-              "title": "Programid"
-            }
-          },
-          {
-            "name": "type",
-            "in": "query",
-            "required": false,
-            "description": "Return only this rule type.",
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "enum": [
-                    "point",
-                    "price",
-                    "bundle",
-                    "deal"
-                  ]
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Type"
-            }
-          },
-          {
-            "name": "authorization",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Authorization"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/PublicRuleRead"
-                  }
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid type filter"
-          },
-          "404": {
-            "description": "Program not found"
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/v2/loyalty/programs/{programId}/customers": {
       "get": {
         "tags": [
           "Loyalty"
         ],
         "summary": "Get Loyalty Program Customers",
-        "description": "### List Loyalty Program Customers\n\nRetrieves a list of customers associated with a specific loyalty program.\n\n**Path Parameters**:\n- `programId`: UUID of the loyalty program\n\n**Query Parameters**:\n- `phone`: Filter by customer's phone number (optional). A local number is also matched to the stored E.164 value using the program country.\n- `email`: Filter by customer's email (optional)\n- `pid`: Filter by personal identifier (optional)\n- `pidNumber`: Filter by personal identifier number (optional)\n- `includeTotal`: Include total member count in response (default: false)\n\n**Returns**:\n- By default: A list of customer details as JSON objects.\n- If includeTotal=true: An object with `customers` array and `total` count.",
+        "description": "### List Loyalty Program Customers\n\nRetrieves a list of customers associated with a specific loyalty program.\n\n**Path Parameters**:\n- `programId`: UUID of the loyalty program\n\n**Query Parameters**:\n- `phone`: Filter by customer's phone number (optional)\n- `email`: Filter by customer's email (optional)\n- `pid`: Filter by personal identifier (optional)\n- `pidNumber`: Filter by personal identifier number (optional)\n- `includeTotal`: Include total member count in response (default: false)\n\n**Returns**:\n- By default: A list of customer details as JSON objects.\n- If includeTotal=true: An object with `customers` array and `total` count.",
         "operationId": "get_loyalty_program_customers_v2_loyalty_programs__programId__customers_get",
         "parameters": [
           {
@@ -2453,6 +2355,18 @@
               ],
               "title": "Byname"
             }
+          },
+          {
+            "name": "deleted",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Return ONLY soft-deleted (Trash) customers. Default lists active customers only.",
+              "default": false,
+              "title": "Deleted"
+            },
+            "description": "Return ONLY soft-deleted (Trash) customers. Default lists active customers only."
           },
           {
             "name": "q",
@@ -2569,6 +2483,22 @@
             }
           },
           {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
             "name": "authorization",
             "in": "header",
             "required": false,
@@ -2623,7 +2553,7 @@
           "Loyalty"
         ],
         "summary": "Get Loyalty Program Customer",
-        "description": "### Get Loyalty Program Customer\n\nRetrieves details of a specific customer within a loyalty program.\n\n**Path Parameters**:\n- `programId`: UUID of the loyalty program\n- `customerId`: UUID of the customer\n\n**Returns**:\n- Customer details as a JSON object.",
+        "description": "### Get Loyalty Program Customer\n\nRetrieves details of a specific customer within a loyalty program. Trashed\n(soft-deleted) customers are returned with `status: \"trashed\"` and a\n`hardDeleteAfter` timestamp so the merchant can view the record and choose to\nreinstate or permanently delete it \u2014 rather than hitting a 404/500.\n\n**Path Parameters**:\n- `programId`: UUID of the loyalty program\n- `customerId`: UUID of the customer\n\n**Returns**:\n- Customer details as a JSON object, plus a `status` of `\"active\"` or `\"trashed\"`.",
         "operationId": "get_loyalty_program_customer_v2_loyalty_programs__programId__customers__customerId__get",
         "parameters": [
           {
@@ -2737,6 +2667,22 @@
             }
           },
           {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
             "name": "authorization",
             "in": "header",
             "required": false,
@@ -2789,7 +2735,7 @@
           "Loyalty"
         ],
         "summary": "Delete Loyalty Program Customer",
-        "description": "### Delete Loyalty Program Customer\n\nSoft-deletes a customer from a loyalty program. The customer document is retained\nfor the GDPR retention period (30 days) before being hard-deleted by the background\nprocessor (SWE-376). Related operational data (pass, events) is cleaned up immediately.\n\n**Path Parameters**:\n- `programId`: UUID of the loyalty program\n- `customerId`: UUID of the customer\n\n**Returns**:\n- HTTP 202 Accepted with a deletion timeline (`softDeletedAt`, `hardDeleteAfter`, `status`).",
+        "description": "### Delete Loyalty Program Customer\n\nSoft-deletes a customer from a loyalty program. The customer document is retained\nfor the GDPR retention period (30 days) before being hard-deleted by the background\nprocessor (SWE-376). Related operational data (pass, events) is cleaned up immediately.\n\n**Path Parameters**:\n- `programId`: UUID of the loyalty program\n- `customerId`: UUID of the customer\n\n**Returns**:\n- HTTP 202 Accepted with a deletion timeline (`softDeletedAt`, `hardDeleteAfter`, `retentionDays`, `status`)\n  and a plain-language `message` the dashboard can show so the merchant knows the record goes to Trash\n  for the retention window and can be reinstated (or permanently deleted) before then.",
         "operationId": "delete_loyalty_program_customer_v2_loyalty_programs__programId__customers__customerId__delete",
         "parameters": [
           {
@@ -2823,6 +2769,42 @@
               ],
               "title": "Programid"
             }
+          },
+          {
+            "name": "reason",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/DeletionReason"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Why the record is being deleted. Required once deletion_reason_required is enabled.",
+              "title": "Reason"
+            },
+            "description": "Why the record is being deleted. Required once deletion_reason_required is enabled."
+          },
+          {
+            "name": "instructionRef",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Support ticket ID or merchant email reference authorising this deletion (staff deletions).",
+              "title": "Instructionref"
+            },
+            "description": "Support ticket ID or merchant email reference authorising this deletion (staff deletions)."
           },
           {
             "name": "authorization",
@@ -2921,6 +2903,532 @@
             }
           }
         ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/loyalty/programs/{programId}/customers/{customerId}/restore": {
+      "post": {
+        "tags": [
+          "Loyalty"
+        ],
+        "summary": "Restore Loyalty Program Customer",
+        "description": "### Reinstate a Deleted Customer\n\nRestores a customer that is in Trash (soft-deleted) back to active, provided it\nis still within the retention window. Recreates the customer's wallet pass (the\nexisting share URL keeps working) and cancels the scheduled permanent deletion.\n\nCaveats: loyalty activity history from before the deletion is not recovered, and\nthe customer must re-add the pass to their wallet.\n\n**Returns**:\n- HTTP 200 with the reinstated customer and the pass URL to share.\n- HTTP 409 if the customer is not in Trash, or if permanent deletion is already in progress.",
+        "operationId": "restore_loyalty_program_customer_v2_loyalty_programs__programId__customers__customerId__restore_post",
+        "parameters": [
+          {
+            "name": "customerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PydanticObjectId"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "title": "Customerid"
+            }
+          },
+          {
+            "name": "programId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PydanticObjectId"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "title": "Programid"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/loyalty/programs/{programId}/customers/{customerId}/purge": {
+      "post": {
+        "tags": [
+          "Loyalty"
+        ],
+        "summary": "Purge Loyalty Program Customer",
+        "description": "### Permanently Delete a Trashed Customer Now\n\nImmediately and irreversibly hard-deletes a customer that is in Trash, skipping\nthe remaining retention period. This frees the customer's email and phone number\nso the person can re-join straight away. Only customers already in Trash can be\npurged (delete first, then purge).\n\n**Returns**:\n- HTTP 200 once the record has been permanently removed.\n- HTTP 409 if the customer is not in Trash.",
+        "operationId": "purge_loyalty_program_customer_v2_loyalty_programs__programId__customers__customerId__purge_post",
+        "parameters": [
+          {
+            "name": "customerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PydanticObjectId"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "title": "Customerid"
+            }
+          },
+          {
+            "name": "programId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PydanticObjectId"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "title": "Programid"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/loyalty/programs/{programId}/customers/recover": {
+      "post": {
+        "tags": [
+          "Loyalty"
+        ],
+        "summary": "Request Customer Recovery",
+        "description": "### Request a pass-recovery link\n\nAlways returns **202 with an empty body** \u2014 for a live customer, a trashed one, an erased one,\nand a contact we have never seen. The caller learns nothing about whether a record exists,\nbecause the person typing the address may not be its owner.\n\nAny link or pass is delivered **only to the contact already on file**, never to the address\nsupplied in the request.\n\n`alternateContact` lets the sign-up form submit both values it collected. A blocked sign-up\nnever says *which* field collided \u2014 that would re-open the enumeration oracle \u2014 so if only the\nphone matched an existing member, sending to the email alone would find nothing.",
+        "operationId": "request_customer_recovery_v2_loyalty_programs__programId__customers_recover_post",
+        "parameters": [
+          {
+            "name": "programId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PydanticObjectId"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "title": "Programid"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_request_customer_recovery_v2_loyalty_programs__programId__customers_recover_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/loyalty/programs/{programId}/customers/recover/{token}": {
+      "get": {
+        "tags": [
+          "Loyalty"
+        ],
+        "summary": "Peek Customer Recovery",
+        "description": "### Inspect a restore token\n\nRenders the confirmation step. This is a **read** \u2014 it never consumes the token, so a\ncorporate link scanner (Safe Links, Proofpoint) that fetches the URL on delivery cannot\nburn the customer's one-shot link before they click it.",
+        "operationId": "peek_customer_recovery_v2_loyalty_programs__programId__customers_recover__token__get",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Token"
+            }
+          },
+          {
+            "name": "programId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PydanticObjectId"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "title": "Programid"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Loyalty"
+        ],
+        "summary": "Redeem Customer Recovery",
+        "description": "### Redeem a restore token\n\nReinstates the customer and returns their pass URL. Single-use: the token is burned\natomically before the restore runs.",
+        "operationId": "redeem_customer_recovery_v2_loyalty_programs__programId__customers_recover__token__post",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Token"
+            }
+          },
+          {
+            "name": "programId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PydanticObjectId"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "title": "Programid"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/loyalty/programs/{programId}/customers/recover/otp/send": {
+      "post": {
+        "tags": [
+          "Loyalty"
+        ],
+        "summary": "Send Early Purge Otp",
+        "description": "### Request a code to clear a previous erasure and re-join\n\nFor someone who asked to be erased and now wants to sign up again: their old record still\nholds this email/phone until the retention window ends, which blocks a fresh sign-up. Proving\nthey control the contact lets us purge the old record immediately.\n\nAlways **202 with an empty body**, on the same anti-enumeration grounds as the restore flow.\nA code is only ever sent to the contact on file, and only when a blocking erased record\nactually exists. While `self_service_purge_enabled` is off, no code is ever sent.",
+        "operationId": "send_early_purge_otp_v2_loyalty_programs__programId__customers_recover_otp_send_post",
+        "parameters": [
+          {
+            "name": "programId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PydanticObjectId"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "title": "Programid"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_send_early_purge_otp_v2_loyalty_programs__programId__customers_recover_otp_send_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/loyalty/programs/{programId}/customers/recover/otp/verify": {
+      "post": {
+        "tags": [
+          "Loyalty"
+        ],
+        "summary": "Verify Early Purge Otp",
+        "description": "### Confirm the code and free the contact for a fresh sign-up\n\nOn success the trashed record is permanently deleted straight away (skipping the remaining\nretention window) so the person can sign up again immediately. This is the data subject\nacting on their own record, so it does not need a merchant instruction.\n\nAnswers 404 while `self_service_purge_enabled` is off.",
+        "operationId": "verify_early_purge_otp_v2_loyalty_programs__programId__customers_recover_otp_verify_post",
+        "parameters": [
+          {
+            "name": "programId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PydanticObjectId"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "title": "Programid"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_verify_early_purge_otp_v2_loyalty_programs__programId__customers_recover_otp_verify_post"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -3071,6 +3579,22 @@
                 }
               ],
               "title": "Customerid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
             }
           },
           {
@@ -3257,6 +3781,22 @@
                 }
               ],
               "title": "Customerid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
             }
           },
           {
@@ -6314,90 +6854,6 @@
                 "schema": {}
               }
             }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v2/giftcards/programs/{programId}/cards/lookup": {
-      "get": {
-        "tags": [
-          "Gift Cards"
-        ],
-        "summary": "Look Up Gift Card Balance",
-        "description": "Read one gift card's balance and status by its printed number.\n\nExact match on a gift-card program the caller owns. The response is balance and status only. It does not return the card number, security code, or customer.\n\nA partial number returns 404. Another merchant's program returns 404.\n\nThis route accepts a normal bearer token. JWT app keys and legacy tokens do not need the Epos Now HMAC headers here. Other gift-card routes still require those headers for JWT and legacy tokens.\n\n**Query parameters**:\n- `number`: printed card number, required, exact match, at most 20 characters.\n\n**Scopes**: `ld_*` keys need `giftcards:read`.\n\n**Status codes**:\n- 200: balance and status\n- 400: `number` is missing\n- 404: card or program not found",
-        "operationId": "lookup_gift_card_balance_v2_giftcards_programs__programId__cards_lookup_get",
-        "parameters": [
-          {
-            "name": "programId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "anyOf": [
-                {
-                  "$ref": "#/components/schemas/PydanticObjectId"
-                },
-                {
-                  "type": "string"
-                }
-              ],
-              "title": "Programid"
-            }
-          },
-          {
-            "name": "number",
-            "in": "query",
-            "required": true,
-            "description": "Printed card number. Exact match.",
-            "schema": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 20,
-              "title": "Number"
-            }
-          },
-          {
-            "name": "authorization",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Authorization"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PublicGiftCardBalance"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Card number is missing"
-          },
-          "404": {
-            "description": "Gift card not found"
           },
           "422": {
             "description": "Validation Error",
@@ -16843,6 +17299,102 @@
         }
       }
     },
+    "/v2/passes/{passTypeIdentifier}/{serialNumber}/resend": {
+      "post": {
+        "tags": [
+          "Passes"
+        ],
+        "summary": "Resend Pass To Customer",
+        "description": "### Re-send this pass to the customer it belongs to\n\nExists so a merchant stops deleting and re-creating customer records to get someone a pass\nthey lost \u2014 the deletion destroys their history and starts a 30-day retention lockout.\n\nUnlike `/email`, there is **no recipient parameter**: the address or phone number is read from\nthe customer record, and the artefact is chosen from the record too (a Google Wallet member\ngets a save-to-wallet link, not an Apple `.pkpass` they cannot install). Returns 409 rather\nthan a false success when the customer has no pass or no contact channel.",
+        "operationId": "resend_pass_to_customer_v2_passes__passTypeIdentifier___serialNumber__resend_post",
+        "parameters": [
+          {
+            "name": "passTypeIdentifier",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Passtypeidentifier"
+            }
+          },
+          {
+            "name": "serialNumber",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Serialnumber"
+            }
+          },
+          {
+            "name": "passId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PydanticObjectId"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Passid"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v2/passes/{passTypeIdentifier}/{serialNumber}/email": {
       "post": {
         "tags": [
@@ -20303,6 +20855,43 @@
         ],
         "title": "Body_publish_loyalty_program_voucher_v2_loyalty_programs__programId__vouchers__voucherId__issue_post"
       },
+      "Body_request_customer_recovery_v2_loyalty_programs__programId__customers_recover_post": {
+        "properties": {
+          "emailOrPhone": {
+            "type": "string",
+            "title": "Emailorphone"
+          },
+          "alternateContact": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alternatecontact"
+          }
+        },
+        "type": "object",
+        "required": [
+          "emailOrPhone"
+        ],
+        "title": "Body_request_customer_recovery_v2_loyalty_programs__programId__customers_recover_post"
+      },
+      "Body_send_early_purge_otp_v2_loyalty_programs__programId__customers_recover_otp_send_post": {
+        "properties": {
+          "emailOrPhone": {
+            "type": "string",
+            "title": "Emailorphone"
+          }
+        },
+        "type": "object",
+        "required": [
+          "emailOrPhone"
+        ],
+        "title": "Body_send_early_purge_otp_v2_loyalty_programs__programId__customers_recover_otp_send_post"
+      },
       "Body_send_pass_to_email_v2_passes__passTypeIdentifier___serialNumber__email_post": {
         "properties": {
           "email": {
@@ -20448,6 +21037,24 @@
           "status"
         ],
         "title": "Body_update_pass_status_v2_passes__passTypeIdentifier___serialNumber__status_put"
+      },
+      "Body_verify_early_purge_otp_v2_loyalty_programs__programId__customers_recover_otp_verify_post": {
+        "properties": {
+          "emailOrPhone": {
+            "type": "string",
+            "title": "Emailorphone"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "emailOrPhone",
+          "code"
+        ],
+        "title": "Body_verify_early_purge_otp_v2_loyalty_programs__programId__customers_recover_otp_verify_post"
       },
       "BreakageData": {
         "properties": {
@@ -22112,6 +22719,16 @@
         ],
         "title": "CustomerReportResponse"
       },
+      "DeletionReason": {
+        "type": "string",
+        "enum": [
+          "erasure_request",
+          "operational",
+          "unknown"
+        ],
+        "title": "DeletionReason",
+        "description": "Why a customer record was deleted \u2014 drives whether it may be reinstated.\n\nERASURE_REQUEST: the data subject asked to be deleted (GDPR Art 17). Never reinstatable.\nOPERATIONAL: merchant housekeeping \u2014 duplicate, test record, data-entry error. Reinstatable\n    for the whole retention window.\nUNKNOWN: backfilled onto records deleted before the reason was captured. Reinstatable, but\n    only by a human who has confirmed it was not an erasure request \u2014 never self-service."
+      },
       "EscheatmentReportEntryResponse": {
         "properties": {
           "cardId": {
@@ -23066,116 +23683,6 @@
           "card"
         ],
         "title": "GiftCardResponse"
-      },
-      "PublicRuleStore": {
-        "type": "object",
-        "properties": {
-          "shopId": {
-            "type": "string",
-            "title": "Shopid"
-          },
-          "locationId": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Locationid"
-          }
-        },
-        "required": [
-          "shopId"
-        ],
-        "title": "PublicRuleStore"
-      },
-      "PublicRuleRead": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "title": "Id"
-          },
-          "type": {
-            "type": "string",
-            "enum": [
-              "point",
-              "price",
-              "bundle",
-              "deal"
-            ],
-            "title": "Type"
-          },
-          "name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Name"
-          },
-          "description": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Description"
-          },
-          "active": {
-            "type": "boolean",
-            "title": "Active"
-          },
-          "provider": {
-            "type": "string",
-            "title": "Provider"
-          },
-          "stores": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PublicRuleStore"
-            },
-            "title": "Stores"
-          }
-        },
-        "required": [
-          "id",
-          "type",
-          "active",
-          "provider"
-        ],
-        "title": "PublicRuleRead",
-        "description": "Public catalog row. Names and store ids only. No ratios or product targets."
-      },
-      "PublicGiftCardBalance": {
-        "type": "object",
-        "properties": {
-          "balance": {
-            "type": "string",
-            "title": "Balance",
-            "description": "Decimal string with two places, for example 25.50.",
-            "examples": [
-              "25.50"
-            ]
-          },
-          "status": {
-            "$ref": "#/components/schemas/GiftCardStatus"
-          }
-        },
-        "required": [
-          "balance",
-          "status"
-        ],
-        "title": "PublicGiftCardBalance",
-        "description": "Printed-number lookup. Balance and status only."
       },
       "GiftCardStatus": {
         "type": "string",
@@ -24474,7 +24981,9 @@
           "eposnow",
           "shopify",
           "clover",
-          "wordpress"
+          "wordpress",
+          "square",
+          "lightspeed"
         ],
         "title": "PlatformProvider"
       },

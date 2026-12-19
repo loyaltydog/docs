@@ -9,7 +9,7 @@ Install the `loyaltydog-mcp` package. Your MCP client starts the `loyaltydog-mcp
 
 - Python 3.10 or later.
 - [uv](https://docs.astral.sh/uv/getting-started/installation/) (recommended). `pipx` and `pip` also work.
-- A public API key that starts with `ld_live_` or `ld_test_`. Create the key in the LoyaltyDog dashboard. See [plans and sign-up](https://loyaltydog.ai/pricing/).
+- A LoyaltyDog API key: a dashboard API Key (JWT), or a hashed key that starts with `ld_live_` or `ld_test_` if one has been issued to you. See [Authentication](/authentication) and [plans and sign-up](https://loyaltydog.ai/pricing/).
 - An MCP client such as Claude Desktop, Claude Code, Cursor, or Windsurf.
 
 ## Install
@@ -39,7 +39,7 @@ Set these environment variables in your MCP client, or export them in your shell
 
 | Variable | Required | Description |
 | --- | --- | --- |
-| `LOYALTYDOG_API_KEY` | Yes | Public API key from the LoyaltyDog dashboard. Starts with `ld_live_` or `ld_test_`. |
+| `LOYALTYDOG_API_KEY` | Yes | Dashboard API Key (JWT) or hashed `ld_live_`/`ld_test_` key. |
 | `LOYALTYDOG_API_URL` | No | API base URL. Defaults to `https://api.loyalty.dog/v2`. |
 
 `LOYALTYDOG_API_TOKEN` still works as a legacy alias for `LOYALTYDOG_API_KEY`. A JWT app key also authenticates and does not need an API Access subscription. An `ld_*` key does, and each tool still needs its scope.

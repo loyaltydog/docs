@@ -18,7 +18,7 @@ The frozen public OpenAPI still describes FastAPI's default error schema (`detai
 }
 ```
 
-`X-Request-Id` is set on responses for hashed-key traffic (runtime; not declared in the public OpenAPI). Send `X-Request-Id` on the request to echo your own id (1–128 of `A-Za-z0-9._-`).
+`X-Request-Id` is set on every response. Send `X-Request-Id` on the request to echo your own id (1–128 of `A-Za-z0-9._-`).
 
 ## Codes
 
@@ -29,10 +29,17 @@ The frozen public OpenAPI still describes FastAPI's default error schema (`detai
 | 402 | `api_subscription_inactive` | Merchant API Access canceled; only `ld_*` |
 | 403 | `forbidden` | Missing scope (message names the scope) or IP allowlist miss |
 | 404 | `not_found` | Resource does not exist |
+| 405 | `method_not_allowed` | HTTP method is not allowed on that route |
 | 409 | `conflict` | Loyalty `Idempotency-Key` reused with a different body |
+| 413 | `payload_too_large` | Request body over 1 MiB (`ld_*` keys only) |
 | 429 | `rate_limited` | Burst (60 / 60 seconds) or sustained (1,000 / 3,600 seconds) window on that key. Includes `Retry-After`. |
 | 429 | `monthly_quota_exceeded` | That key's monthly cap. Hard stop until the 1st of the next month (UTC). |
 | 422 | `validation_error` | Unprocessable request. Gift-card missing/conflict `Idempotency-Key` is HTTP **422** with `{detail}` — see [Idempotency](/guides/idempotency). |
 | 500 | `internal_error` | Server error |
+| 502 | `bad_gateway` | Upstream gateway error |
+| 503 | `service_unavailable` | Service temporarily unavailable |
+| 504 | `gateway_timeout` | Request over 30 seconds (`ld_*` keys only) |
+
+The 413 body-size cap and the 504 timeout apply to `ld_*` keys only.
 
 On a sustained `rate_limited` 429, `X-RateLimit-Limit` still shows the burst cap. A shared per-merchant allowance, per-plan minute and hour limits, and a billing-date monthly reset are planned and are not live. Honor `Retry-After` on 429. See [Rate limits](/guides/rate-limits).

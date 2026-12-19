@@ -9,7 +9,7 @@ The public product schema is a filtered OpenAPI 3.1 document (SWE-1133). It is *
 ## Download
 
 - **This docs site:** [openapi.public.json](/openapi.public.json) — served from this repo. On any API reference page, use the page menu → **Download API spec**.
-- **Live API (once deployed):** `GET https://api.loyalty.dog/openapi.public.json`
+- **Live API:** `GET https://api.loyalty.dog/openapi.public.json`
 
 Import the JSON into any OpenAPI-aware client. We do **not** ship a Postman collection. The Mintlify [API playground](/api-reference) is the interactive client.
 
@@ -23,7 +23,7 @@ curl -sS https://api.loyalty.dog/openapi.json -o /tmp/openapi.full.json
 # Write the result to openapi.public.json and open a PR
 ```
 
-When production serves `/openapi.public.json`, you can download that URL directly instead of re-filtering.
+You can download `https://api.loyalty.dog/openapi.public.json` directly instead of re-filtering.
 
 ## What is excluded
 

@@ -39,7 +39,7 @@ curl -sS -X POST "$LOYALTYDOG_API_URL/loyalty/programs/prog_123/customers/cust_4
 
 ## Best practices
 
-- **Make calls idempotent.** Send an `Idempotency-Key` header on customer creates and points writes. Use a new UUID for each operation, and send that same key again when you retry it. See [Idempotency](/guides/idempotency).
+- **Make calls idempotent.** Send an `Idempotency-Key` header on customer creates and updates, points writes, and offer claims. Use a new UUID for each operation, and send that same key again when you retry it. See [Idempotency](/guides/idempotency).
 - **Handle 429s gracefully.** Back off when you see rate-limit responses and respect the `Retry-After` header.
 - **Subscribe to webhooks.** Don't poll for state changes — let LoyaltyDog notify you. See [Webhooks](/guides/webhooks).
 - **Scope tokens per integration.** Use a dedicated app key for each integration so you can rotate or revoke without impacting other systems.

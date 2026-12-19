@@ -10,7 +10,7 @@ Merchant product routes use **bearer token authentication**:
 Authorization: Bearer <secret>
 ```
 
-Two gift-card **balance-check** routes are public and take no `Authorization` header: `POST /v2/giftcards/customer/balance-check` and `POST /v2/giftcards/programs/{programId}/balance-check`. Everything else in the public schema requires a Bearer secret.
+Two gift-card **balance-check** routes take no `Authorization` header. `POST /v2/giftcards/customer/balance-check` takes no API key, but it needs a signed-in gift-card customer session in the `X-Eposn-Customer-Token` header. Without that header it returns 401. `POST /v2/giftcards/programs/{programId}/balance-check` takes no bearer token and is protected by a Turnstile check. Everything else in the public schema requires a Bearer secret.
 
 Production base URL: `https://api.loyalty.dog`. Public product routes are under **`/v2`**.
 
@@ -35,7 +35,7 @@ Merchants subscribe to **API Access** from the same [API Keys](https://app.loyal
 
 JWT App Keys have implicit merchant access. A hashed key is least-privilege (default: no scopes). Typical public reads need `loyalty:read`. Gift-card redeem needs `giftcards:redeem` — `fullAccess` on a public key does **not** grant it.
 
-Gift-card routes require Epos Now HMAC headers for JWT app keys and legacy tokens. The two public balance-check POSTs above take no bearer token.
+Gift-card routes require Epos Now HMAC headers for JWT app keys and legacy tokens. `POST /v2/giftcards/customer/balance-check` takes no API key, but it needs a signed-in gift-card customer session in the `X-Eposn-Customer-Token` header. Without that header it returns 401. `POST /v2/giftcards/programs/{programId}/balance-check` takes no bearer token and is protected by a Turnstile check.
 
 Missing scope → **403** with `code: forbidden` naming the missing scope.
 

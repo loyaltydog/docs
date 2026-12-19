@@ -27,6 +27,14 @@ Logged-in customers open **My Account** and the **Loyalty Program** section to s
 
 If the activation email never arrived, the plugin can ask LoyaltyDog to send another code to the account email. The reply is the same whether or not that email is on an account.
 
+## Caching plugins and CDNs
+
+If the widget shows stale points or offers, or a claim fails, check page caching and CDN caching. Page caches and CDN caches must not cache LoyaltyDog's routes under `/wp-json/loyaltydog/`. When pretty permalinks are off, also exclude `/?rest_route=/loyaltydog/v1/`.
+
+This applies to WP Rocket, LiteSpeed Cache, W3 Total Cache, WP Super Cache, Cloudflare, and the CDN or cache option on your host. Turn off REST API caching, for example LiteSpeed Cache's **Cache REST API**. Do not serve cached pages to logged-in customers.
+
+After you change these settings, purge the plugin cache and the CDN cache. Object caching with Redis or Memcached is fine.
+
 ## Refunds
 
 Refunding products adjusts the points for that part of the order. Refunding only shipping or fees does not move points. A refund entered as an amount, with no product lines, does not move points until nothing is left to refund.

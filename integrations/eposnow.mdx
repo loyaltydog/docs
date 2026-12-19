@@ -21,11 +21,12 @@ The LoyaltyDog Eposnow integration ties Eposnow POS transactions into your Loyal
 
 | Setting | Required | Description |
 | ------- | -------- | ----------- |
-| Eposnow API key | Yes | Generated in your Eposnow back office |
+| API URL | Yes | LoyaltyDog API environment, selected in the same screen |
+| API Key | Yes | Your LoyaltyDog API key, entered in the LoyaltyDog configuration screen in the Epos Now back office |
 | Program ID | Yes | LoyaltyDog program to credit |
-| Customer match priority | No | Choose `phone` or `email` for the lookup order |
+| Language | Yes | Language for the LoyaltyDog screens in the Epos Now back office |
 
 ## Troubleshooting
 
-- **Transactions not syncing** — Confirm the Eposnow API key has read permission on transactions.
+- **Transactions not syncing** — Confirm the LoyaltyDog API Key and Program ID saved in the Epos Now back office are correct.
 - **Customer not matching** — Eposnow customers must have a phone number or email that matches a LoyaltyDog customer in the linked program.

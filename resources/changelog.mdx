@@ -5,6 +5,10 @@ description: "Notable changes to the LoyaltyDog API and developer surface."
 
 Material changes to the LoyaltyDog public API and developer surface are listed here. Non-breaking additions land continuously and are visible in the [API reference](/api-reference).
 
+<Update label="2026-12-19" description="Developer page corrections">
+  - Webhooks: fixed 60-second retry delay, `X-LoyaltyDog-Signature` verification, public event names, and `webhook.verify` echoing `sharedSecret`. Idempotency includes offer claim. Errors add 405, 413, 502, 503, and 504. MCP accepts a dashboard JWT or an issued `ld_*` key. The live public spec URL is documented. Epos Now and Square use the current back-office and checkout labels.
+</Update>
+
 <Update label="2026-12-14" description="Merchant Help">
   - A Merchant Help tab for shop owners and staff. It covers getting started, programmes and points, wallet passes, Shopify, WooCommerce, Epos Now, and billing help.
   - The pages replace the public knowledge base at support.loyalty.dog. Merchant copy uses the British spelling "programme".

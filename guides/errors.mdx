@@ -18,7 +18,7 @@ The frozen public OpenAPI still describes FastAPI's default error schema (`detai
 }
 ```
 
-`X-Request-Id` is set on every response. Send `X-Request-Id` on the request to echo your own id (1–128 of `A-Za-z0-9._-`).
+`X-Request-Id` is set on every response returned by the API. Errors generated upstream (for example a 502, 503 or 504 from the proxy or CDN) may not include it. Send `X-Request-Id` on the request to echo your own id (1–128 of `A-Za-z0-9._-`).
 
 ## Codes
 
@@ -38,8 +38,8 @@ The frozen public OpenAPI still describes FastAPI's default error schema (`detai
 | 500 | `internal_error` | Server error |
 | 502 | `bad_gateway` | Upstream gateway error |
 | 503 | `service_unavailable` | Service temporarily unavailable |
-| 504 | `gateway_timeout` | Request over 30 seconds (`ld_*` keys only) |
+| 504 | `gateway_timeout` | Reading the request body took over 30 seconds (`ld_*` keys only) |
 
-The 413 body-size cap and the 504 timeout apply to `ld_*` keys only.
+The 413 body-size cap and the 504 timeout on reading the request body apply to `ld_*` keys only. The 504 timer covers body read, not later request processing.
 
 On a sustained `rate_limited` 429, `X-RateLimit-Limit` still shows the burst cap. A shared per-merchant allowance, per-plan minute and hour limits, and a billing-date monthly reset are planned and are not live. Honor `Retry-After` on 429. See [Rate limits](/guides/rate-limits).

@@ -9,7 +9,7 @@ The LoyaltyDog Square integration connects a Square merchant account to your Loy
 
 - Awards loyalty points automatically when a Square sale completes, looking up or enrolling the LoyaltyDog customer from the Square customer profile.
 - Lets a customer without an attached profile at checkout claim their points afterward by scanning a QR code on their receipt.
-- Runs points-discount checkouts from a LoyaltyDog kiosk device: a cashier looks up the customer, previews the discount, and commits it to a Square Terminal reader.
+- Runs points-discount checkouts from a LoyaltyDog kiosk device: a cashier looks up the customer, previews the discount, and commits it to a paired Square Terminal reader when the location's checkout mode is Terminal API (see [Checkout modes](#checkout-modes)).
 - Mirrors location, customer, and order changes from Square via webhooks (customer sync, payment/order updates, OAuth revocation).
 
 ## Install

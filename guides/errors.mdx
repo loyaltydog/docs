@@ -4,7 +4,7 @@ description: "Public-key error envelope versus today's JWT detail body."
 keywords: ["errors", "request_id", "401", "429"]
 ---
 
-Hashed public keys (`ld_live_` / `ld_test_`) get a stable JSON envelope **at runtime**. JWT App Keys and opaque `legacyToken` keep today's body (`detail`). Changing that JWT shape is a regression (SWE-1181).
+Hashed public keys (`ld_live_` / `ld_test_`) get a stable JSON envelope **at runtime**. JWT App Keys and opaque `legacyToken` keep today's body (`detail`). Changing that JWT shape is a regression.
 
 The frozen public OpenAPI still describes FastAPI's default error schema (`detail`). Generated clients and the Mintlify playground will not show `{code, message, request_id}` until that envelope is added to the spec. Use this page for the hashed-key runtime contract.
 

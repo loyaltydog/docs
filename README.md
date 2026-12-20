@@ -3,7 +3,7 @@
 Source for the LoyaltyDog developer docs, published with [Mintlify](https://mintlify.com).
 
 - **Live site:** [docs.loyalty.dog](https://docs.loyalty.dog)
-- **API reference source:** frozen public snapshot [`openapi.public.json`](./openapi.public.json) (SWE-1133). **Not** `/openapi.json` (full dashboard/admin schema).
+- **API reference source:** frozen public snapshot [`openapi.public.json`](./openapi.public.json). **Not** `/openapi.json` (full dashboard/admin schema).
 - **Repo:** [`loyaltydog/docs`](https://github.com/loyaltydog/docs)
 
 ## What's documented
@@ -31,7 +31,7 @@ The dev server runs at [http://localhost:3000](http://localhost:3000).
 
 ## Editing content
 
-- `authentication.mdx` and `guides/errors.mdx`, `guides/idempotency.mdx`, `guides/rate-limits.mdx`, `guides/test-mode.mdx` track content owned by `loyaltydog/core_api`'s `docs/public-api/` markdown (auth, errors, idempotency, rate-limits, test-mode). **There is no automatic sync between the two repos** — when that source changes, copy the update here and open a Mintlify deploy PR (SWE-1199).
+- `authentication.mdx` and `guides/errors.mdx`, `guides/idempotency.mdx`, `guides/rate-limits.mdx`, `guides/test-mode.mdx` track content owned by `loyaltydog/core_api`'s `docs/public-api/` markdown (auth, errors, idempotency, rate-limits, test-mode). **There is no automatic sync between the two repos** — when that source changes, copy the update here and open a Mintlify deploy PR.
 - All content pages are MDX with YAML frontmatter (`title`, `description`).
 - Navigation order lives in `docs.json` under `navigation.tabs`.
 - Branding (colors, logo, favicon) is in `docs.json` under `colors` and `logo`.

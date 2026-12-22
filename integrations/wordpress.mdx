@@ -3,21 +3,44 @@ title: "WordPress / WooCommerce"
 description: "Connect a WordPress + WooCommerce store to LoyaltyDog."
 ---
 
-The LoyaltyDog WordPress plugin syncs customers and orders from your WooCommerce store into your LoyaltyDog loyalty program in real time, and renders a loyalty UI in the customer's **My Account** area.
+The LoyaltyDog WordPress plugin connects your WooCommerce customers and orders to a LoyaltyDog loyalty program.
 
-## What it does
+<Note>
+  The setup and widget instructions below describe the **v2 plugin**. If you are using v1, continue to use your existing installation until the v2 release is available for your store. Do not install an older package expecting the v2 menus.
+</Note>
 
-- Creates a LoyaltyDog customer record the first time a WooCommerce customer places an order.
-- Awards loyalty points on order completion, based on rules you configure in your program.
-- Lets customers redeem points for discount codes at checkout.
-- Surfaces the customer's points balance and the awards they can claim on the **My Account → Loyalty Program** page.
+## What v2 does
 
-## Install
+- Synchronizes WooCommerce customer and order events with the connected program. Set earning rules in the LoyaltyDog dashboard, including rules that target products or categories in the synchronized catalog.
+- Awards points when an order reaches the configured status. Product-line refunds adjust purchase points and the corresponding portion of points spent on LoyaltyDog discount codes (LD- codes). Refunding shipping or fees alone does not adjust points.
+- Helps members view their balance, claim eligible rewards, and spend points when points redemption is enabled.
+- Offers loyalty controls in My Account and in classic or block-based Cart and Checkout, with configurable widget placement elsewhere.
 
-1. Sign in to your WordPress admin.
-2. Install the **LoyaltyDog** plugin from the WordPress plugin directory (or upload the ZIP).
-3. Activate the plugin, then open **LoyaltyDog → Settings**.
-4. Paste the single-use **activation key** from your onboarding email — the plugin exchanges it for your program credentials automatically.
+The plugin code is free, but the connected LoyaltyDog cloud service requires a subscription. Confirm the available subscription and trial terms before signing up.
+
+## Install and connect v2
+
+1. Sign in to your WordPress admin with administrator access.
+2. Install the approved v2 LoyaltyDog plugin package for your store and activate it. The plugin requires WooCommerce.
+3. Open **LoyaltyDog → Dashboard** and follow the setup wizard.
+4. Paste the single-use **activation key** from your onboarding email and continue. Confirm the Dashboard shows the intended connected program.
+5. Configure earning rules and rewards in the [LoyaltyDog dashboard](https://dash.loyalty.dog), then check your storefront.
+
+Use **LoyaltyDog → System Info** for plugin diagnostics; do not share credentials or customer information in support requests.
+
+## Place and configure the widget
+
+Go to **LoyaltyDog → Widget**:
+
+- Under **Rewards Widget**, select **Cart & Checkout** to show loyalty controls on those pages. Choose the display mode and site-wide layout, then save.
+- Under **Join Widget**, enable **WooCommerce My Account Tab** to show **My Account → Loyalty Program**. Enable the QR code if you want visitors to be able to scan the join link.
+- A signed-in member sees their balance and **View rewards**. Spend-points controls appear only when points redemption is enabled in the connected program.
+
+To place the widget on other pages, select the **LoyaltyDog Widget** block from the block editor's **Widgets** group, search for LoyaltyDog in Elementor's **General** category, or use the shortcode `[loyaltydog_widget]`. For a specific placement, use the Layout control or specify `layout="vertical"` or `layout="horizontal"` on the shortcode. Move a block using the block toolbar or List View; use a narrower column or the page builder's width controls to size it. The widget follows the site-wide layout unless its own layout is specified.
+
+## Updating from v1
+
+Back up your WordPress database before updating. The v2 package includes a migration for existing settings and locally stored balances. Review the connection and balance after updating and keep your backup until you have confirmed the store is working. If a reconnect notice appears, follow its instructions or use **Try again**. Do not assume the store is connected until **LoyaltyDog → Dashboard** confirms it.
 
 ## Plugin-facing UI endpoints
 
@@ -27,7 +50,7 @@ The plugin calls the `/wordpress/ui/*` endpoints to render the customer's loyalt
 
 `GET /v2/wordpress/ui/eligible-awards` returns the loyalty awards a customer can claim right now, and backs the **My Account → Loyalty Program** page so it can list redeemable awards without re-deriving eligibility client-side. Identify the customer with either `?email=` or `?customer_id=`.
 
-Only **LIVE** offers the customer can afford are returned — offers costing more points than the customer's balance (and offers blocked by `pointsMin`/`pointsMax`, per-customer or availability limits, or an offer the customer has already claimed) are excluded.
+By default, only **LIVE** offers the customer can claim are returned. Offers outside the customer's eligibility, balance, or applicable claim limits are excluded. With the v2 API support for `all=1`, the rewards panel can also display live offers the customer cannot currently claim, using the returned `claimable` flag and `points_needed` value to show locked rows. Claiming still requires eligibility.
 
 ```bash
 curl "https://api.loyalty.dog/v2/wordpress/ui/eligible-awards?email=ada@example.com" \
@@ -83,8 +106,8 @@ A request that trips any of these limits still gets the same neutral `200` — n
 
 ## Troubleshooting
 
-- **Orders aren't awarding points** — Confirm the plugin activated successfully (Settings shows a linked program) and that order-completion webhooks are reaching LoyaltyDog.
-- **My Account page shows no awards** — The customer may not have enough points for any LIVE offer, or no offers are LIVE for the program. The `GET /v2/wordpress/ui/eligible-awards` response is empty in both cases. Check the program's offers in your dashboard.
+- **Orders aren't awarding points** — Confirm **LoyaltyDog → Dashboard** shows the intended connected program, the order reached the configured earning status, and the integration is delivering order events.
+- **My Account page shows no awards** — Check that **WooCommerce My Account Tab** is enabled under **LoyaltyDog → Widget → Join Widget**, the member has signed in, and the program has live awards. With the default eligible-awards request, an empty response can also mean no offers are currently claimable.
 - **Customer not created** — Ensure the WooCommerce customer has an email address; LoyaltyDog dedupes on email.
 - **Merchant never received a new activation code** — `POST /v2/wordpress/resend-activation` always returns `200`, even when nothing was sent (unknown email, or the per-email/per-program rate limit was already spent). Confirm the merchant's email matches the one on their LoyaltyDog account, and check spam/junk folders before assuming the request failed.
 

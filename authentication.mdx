@@ -10,7 +10,7 @@ Merchant product routes use **bearer token authentication**:
 Authorization: Bearer <secret>
 ```
 
-Two gift-card **balance-check** routes take no `Authorization` header. `POST /v2/giftcards/customer/balance-check` takes no API key, but it needs a signed-in gift-card customer session in the `X-Eposn-Customer-Token` header. Without that header it returns 401. `POST /v2/giftcards/programs/{programId}/balance-check` takes no bearer token and is protected by a Turnstile check. Everything else in the public schema requires a Bearer secret.
+Two gift-card **balance-check** routes take no `Authorization` header. Both need the Epos Now HMAC headers `X-Eposn-Signature` and `X-Eposn-Timestamp`. `POST /v2/giftcards/customer/balance-check` takes no API key, but it needs a signed-in gift-card customer session in the `X-Eposn-Customer-Token` header. Without that header it returns 401. `POST /v2/giftcards/programs/{programId}/balance-check` takes no bearer token. It needs a merchant session in `X-Eposn-Merchant-Token` or a customer session in `X-Eposn-Customer-Token`, and returns 401 without one. When Turnstile is enabled, that route also requires a Turnstile check. Everything else in the public schema requires a Bearer secret.
 
 Production base URL: `https://api.loyalty.dog`. Public product routes are under **`/v2`**.
 
@@ -35,7 +35,7 @@ Merchants subscribe to **API Access** from the same [API Keys](https://app.loyal
 
 JWT App Keys have implicit merchant access. A hashed key is least-privilege (default: no scopes). Typical public reads need `loyalty:read`. Gift-card redeem needs `giftcards:redeem` — `fullAccess` on a public key does **not** grant it.
 
-Gift-card routes require Epos Now HMAC headers for JWT app keys and legacy tokens. `POST /v2/giftcards/customer/balance-check` takes no API key, but it needs a signed-in gift-card customer session in the `X-Eposn-Customer-Token` header. Without that header it returns 401. `POST /v2/giftcards/programs/{programId}/balance-check` takes no bearer token and is protected by a Turnstile check.
+Gift-card routes require the Epos Now HMAC headers `X-Eposn-Signature` and `X-Eposn-Timestamp`. `POST /v2/giftcards/customer/balance-check` takes no API key, but it needs a signed-in gift-card customer session in the `X-Eposn-Customer-Token` header. Without that header it returns 401. `POST /v2/giftcards/programs/{programId}/balance-check` takes no bearer token. It needs a merchant session in `X-Eposn-Merchant-Token` or a customer session in `X-Eposn-Customer-Token`, and returns 401 without one. When Turnstile is enabled, that route also requires a Turnstile check.
 
 Missing scope → **403** with `code: forbidden` naming the missing scope.
 
@@ -60,7 +60,7 @@ Treat tokens like passwords.
 | Status | Meaning | Fix |
 | --- | --- | --- |
 | `401` | Missing or invalid token | Check the `Authorization` header |
-| `403` | Missing scope or IP allowlist miss | See [Errors](/guides/errors) |
+| `403` | Missing scope, IP allowlist miss, test-key live-money block, or another forbidden request | See [Errors](/guides/errors) |
 | `402` | API Access canceled (`ld_*` only) | Resume the subscription |
 | `429` | Rate-limited | Honor `Retry-After`. See [Rate limits](/guides/rate-limits) |
 

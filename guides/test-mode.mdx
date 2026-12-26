@@ -10,7 +10,10 @@ keywords: ["test mode", "ld_test_", "sandbox"]
 
 - There is **no** self-serve `ld_test_` issuance. `POST /appkeys` mints JWT.
 - `ld_test_` / `ld_live_`, when issued, share the same public routes and the same per-key limiter. A planned change shares one allowance across a merchant's keys. That change is not live.
-- An `ld_test_` key cannot change the stored value of a live gift card or push a live wallet pass. Those calls return **403** `test_key_live_money`. This covers gift-card activate, redeem, reload, reload by card number, refund, void, process-expired, balance transfer, ownership transfer, and consolidation, plus `POST /v2/passes/{passTypeIdentifier}/{serialNumber}/push` and `POST /v2/loyalty/programs/{programId}/customers/{customerId}/push`. The call goes through only when every card or pass it touches is marked `testMode`. That means both cards in a balance transfer and every card in a consolidation. A test program alone is not enough, and a card or pass that can't be found is treated as live. Issuing a new card is not blocked. JWT App Keys and `legacyToken` are not affected. There is still no separate sandbox host.
+- An `ld_test_` key gets **403** `test_key_live_money` on these operations when the card or pass is live: gift-card activate, redeem, reload, reload by card number, refund, void, process-expired, balance transfer, ownership transfer, and consolidation, plus `POST /v2/passes/{passTypeIdentifier}/{serialNumber}/push` and `POST /v2/loyalty/programs/{programId}/customers/{customerId}/push`.
+- A blocked call goes through only when every card or pass it touches is marked `testMode`. That means both cards in a balance transfer and every card in a consolidation. A test program alone is not enough, and a card or pass that can't be found is treated as live. Issuing a new card is not blocked.
+- Some write paths are not blocked for test keys. Examples: the broadcast `POST /v2/loyalty/programs/{programId}/customers/push`, pass image upload `POST /v2/passes/{passTypeIdentifier}/{serialNumber}/images/{type}/{resolution}`, and `POST /v2/giftcards/gdpr/erasure`. Those calls can still update or push a live pass, or set a live card balance to 0.
+- JWT App Keys and `legacyToken` are not affected. There is still no separate sandbox host.
 
 ## Schema
 

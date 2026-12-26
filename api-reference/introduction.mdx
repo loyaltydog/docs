@@ -19,7 +19,7 @@ Public product routes are under **`/v2`**. Partner curl should hit `/v2`, not `/
 
 ## Authentication
 
-Merchant product routes require a bearer secret. `POST /v2/giftcards/customer/balance-check` takes no API key, but it needs a signed-in gift-card customer session in the `X-Eposn-Customer-Token` header. Without that header it returns 401. `POST /v2/giftcards/programs/{programId}/balance-check` takes no bearer token and is protected by a Turnstile check. See [Authentication](/authentication).
+Merchant product routes require a bearer secret. Both gift-card balance-check routes take no `Authorization` header and need the Epos Now HMAC headers `X-Eposn-Signature` and `X-Eposn-Timestamp`. `POST /v2/giftcards/customer/balance-check` takes no API key, but it needs a signed-in gift-card customer session in the `X-Eposn-Customer-Token` header. Without that header it returns 401. `POST /v2/giftcards/programs/{programId}/balance-check` takes no bearer token. It needs a merchant session in `X-Eposn-Merchant-Token` or a customer session in `X-Eposn-Customer-Token`, and returns 401 without one. When Turnstile is enabled, that route also requires a Turnstile check. See [Authentication](/authentication).
 
 ```http
 Authorization: Bearer YOUR_API_TOKEN

@@ -27,9 +27,9 @@ The frozen public OpenAPI still describes FastAPI's default error schema (`detai
 | 400 | `bad_request` | Missing `Idempotency-Key` on a required **loyalty** public write, or other client error |
 | 401 | `unauthorized` | Bad / revoked / unknown `ld_*` |
 | 402 | `api_subscription_inactive` | Merchant API Access canceled; only `ld_*` |
-| 403 | `forbidden` | Missing scope (message names the scope) |
+| 403 | `forbidden` | Missing scope (message names the scope), or another 403 that has no more specific code |
 | 403 | `ip_not_allowed` | Client IP is not on the hashed key's IP allowlist |
-| 403 | `test_key_live_money` | An `ld_test_` key tried to change the stored value of a live gift card or push a live wallet pass. See [Test mode](/guides/test-mode). |
+| 403 | `test_key_live_money` | An `ld_test_` key called a protected operation on a live card or pass. See [Test mode](/guides/test-mode). |
 | 404 | `not_found` | Resource does not exist |
 | 405 | `method_not_allowed` | HTTP method is not allowed on that route |
 | 409 | `conflict` | Loyalty `Idempotency-Key` reused with a different body |

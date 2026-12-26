@@ -45,7 +45,7 @@ LoyaltyDog is a multi-tenant platform for running loyalty programs, gift cards, 
 
 ## Getting an API key
 
-The LoyaltyDog API uses bearer-token authentication. Create a dashboard [API Key](https://app.loyalty.dog/account/appkeys) (JWT). `POST /appkeys` is dashboard-only and still mints JWTs — there is no public hashed-key issuance API.
+Merchant product routes use a Bearer secret. Gift-card routes do not authenticate with a Bearer secret. See [Authentication](/authentication). From the dashboard [API Keys](https://app.loyalty.dog/account/appkeys) page, a merchant with API Access can create an `ld_live_` hashed key. The create form does not create an `ld_test_` key. `POST /appkeys` still mints a JWT App Key. There is no public issuance API.
 
 <Check>
   Already have a key? Jump straight to the [Quickstart](/quickstart) or the [Authentication](/authentication) guide.

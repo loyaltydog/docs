@@ -10,7 +10,9 @@ Merchant product routes use **bearer token authentication**:
 Authorization: Bearer <secret>
 ```
 
-Two gift-card **balance-check** routes take no `Authorization` header. Both need the Epos Now HMAC headers `X-Eposn-Signature` and `X-Eposn-Timestamp`. `POST /v2/giftcards/customer/balance-check` takes no API key, but it needs a signed-in gift-card customer session in the `X-Eposn-Customer-Token` header. Without that header it returns 401. `POST /v2/giftcards/programs/{programId}/balance-check` takes no bearer token. It needs a merchant session in `X-Eposn-Merchant-Token` or a customer session in `X-Eposn-Customer-Token`, and returns 401 without one. When Turnstile is enabled, that route also requires a Turnstile check. Everything else in the public schema requires a Bearer secret, except `GET /v2/giftcards/health`, which needs no authentication.
+Some gift-card routes take no Bearer secret. They use the Epos Now HMAC headers `X-Eposn-Signature` and `X-Eposn-Timestamp` and, where noted, a session token. `GET /v2/giftcards/health` needs no authentication.
+
+Two gift-card **balance-check** routes take no `Authorization` header. Both need the Epos Now HMAC headers `X-Eposn-Signature` and `X-Eposn-Timestamp`. `POST /v2/giftcards/customer/balance-check` takes no API key, but it needs a signed-in gift-card customer session in the `X-Eposn-Customer-Token` header. Without that header it returns 401. `POST /v2/giftcards/programs/{programId}/balance-check` takes no bearer token. It needs a merchant session in `X-Eposn-Merchant-Token` or a customer session in `X-Eposn-Customer-Token`, and returns 401 without one. When Turnstile is enabled, that route also requires a Turnstile check.
 
 Production base URL: `https://api.loyalty.dog`. Public product routes are under **`/v2`**.
 

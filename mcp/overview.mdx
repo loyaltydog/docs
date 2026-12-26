@@ -32,7 +32,7 @@ The server runs as a local process started by your AI client. Your API key never
 `loyaltydog-mcp` 0.1.0 exposes 17 tools.
 
 <Warning>
-  Five tools write data. Use an `ld_test_` sandbox key while you experiment, and approve each write call in your client.
+  Five tools write data. There is no separate sandbox, so test keys can affect live data. Use a dedicated test merchant account while you experiment, and approve each write call in your client.
 
   - `issue_gift_card` issues a new gift card with real value. You cannot undo it.
   - `redeem_gift_card` deducts a real balance. You cannot undo it.

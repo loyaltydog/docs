@@ -7,7 +7,7 @@ These instructions apply to AI coding assistants (Claude Code, Cursor, Windsurf,
 - This is the developer documentation site for **LoyaltyDog**, built on [Mintlify](https://mintlify.com).
 - Live at [docs.loyalty.dog](https://docs.loyalty.dog) (Mintlify).
 - Content pages are MDX files with YAML frontmatter; configuration lives in `docs.json`.
-- The API reference is generated from the **public** snapshot `openapi.public.json` (SWE-1133 deny-list). Do **not** point Mintlify at `/openapi.json` (full dashboard/admin schema). Do not hand-write endpoint pages.
+- The API reference is generated from the **public** snapshot `openapi.public.json` (deny-list). Do **not** point Mintlify at `/openapi.json` (full dashboard/admin schema). Do not hand-write endpoint pages.
 
 ## MCP servers
 
@@ -23,7 +23,7 @@ These instructions apply to AI coding assistants (Claude Code, Cursor, Windsurf,
 | customer | member, user (in the loyalty context) |
 | merchant | business, store (when referring to the LoyaltyDog account holder) |
 | wallet pass | mobile pass, Apple pass, Google pass (use the generic term unless platform-specific) |
-| API token / bearer token / App Key | Do not document `POST /appkeys` as a public hashed-key issuance API (SWE-1181) |
+| API token / bearer token / App Key | Do not document `POST /appkeys` as a public hashed-key issuance API |
 
 ## Style preferences
 

@@ -20,6 +20,6 @@ Statuses differ by product:
 | Credential | Gift-card money moves | Loyalty customer create/update, points add, and offer claim |
 | --- | --- | --- |
 | `ld_live_` / `ld_test_` | Required | Required |
-| JWT App Key / `legacyToken` | Required (unchanged gift-card rule) | **Optional** — today's behavior (SWE-1181) |
+| JWT App Key / `legacyToken` | Required (unchanged gift-card rule) | **Optional** — today's behavior |
 
 Use a UUID v4 per distinct operation. Retries of the same operation must reuse the same key.

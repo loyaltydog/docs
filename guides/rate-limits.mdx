@@ -4,7 +4,7 @@ description: "Per-key burst, sustained, and monthly caps for hashed public keys.
 keywords: ["rate limit", "429", "quota"]
 ---
 
-Hashed public keys (`ld_*`) are limited **per key**, not per IP. JWT App Keys are **not** in this limiter (SWE-1181).
+Hashed public keys (`ld_*`) are limited **per key**, not per IP. JWT App Keys are **not** in this limiter.
 
 | Window | What production enforces | 429 `code` |
 | --- | --- | --- |

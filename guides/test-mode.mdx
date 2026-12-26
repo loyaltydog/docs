@@ -1,15 +1,15 @@
 ---
 title: "Test mode"
-description: "ld_test_ vs ld_live_ and dashboard JWT App Keys."
+description: "ld_test_ vs ld_live_ hashed keys, and JWT App Keys."
 keywords: ["test mode", "ld_test_", "sandbox"]
 ---
 
-`ld_test_…` vs `ld_live_…` is the public-key split. Dashboard JWT App Keys have no test/live prefix; they are the current merchant credential.
+`ld_test_…` vs `ld_live_…` is the hashed public-key split. From the dashboard [API Keys](https://app.loyalty.dog/account/appkeys) page, a merchant with API Access can create an `ld_live_` key. The create form sends `testMode: false`, so it does not create an `ld_test_` key. JWT App Keys have no test/live prefix. `POST /appkeys` still mints a JWT App Key.
 
 ## Today (gen-1 MVP)
 
-- There is **no** self-serve `ld_test_` issuance. `POST /appkeys` mints JWT.
-- `ld_test_` / `ld_live_`, when issued, share the same public routes and the same per-key limiter. A planned change shares one allowance across a merchant's keys. That change is not live.
+- The dashboard API Keys create form does not create an `ld_test_` key. `POST /appkeys` mints a JWT App Key.
+- `ld_test_` and `ld_live_` keys share the same public routes and the same per-key limiter. A planned change shares one allowance across a merchant's keys. That change is not live.
 - An `ld_test_` key gets **403** `test_key_live_money` on these operations when the card or pass is live: gift-card activate, redeem, reload, reload by card number, refund, void, process-expired, balance transfer, ownership transfer, and consolidation, plus `POST /v2/passes/{passTypeIdentifier}/{serialNumber}/push` and `POST /v2/loyalty/programs/{programId}/customers/{customerId}/push`.
 - A blocked call goes through only when every card or pass it touches is marked `testMode`. That means both cards in a balance transfer and every card in a consolidation. A test program alone is not enough, and a card or pass that can't be found is treated as live. Issuing a new card is not blocked.
 - Some write paths are not blocked for test keys. Examples: the broadcast `POST /v2/loyalty/programs/{programId}/customers/push`, pass image upload `POST /v2/passes/{passTypeIdentifier}/{serialNumber}/images/{type}/{resolution}`, and `POST /v2/giftcards/gdpr/erasure`. Those calls can still update or push a live pass, or set a live card balance to 0.

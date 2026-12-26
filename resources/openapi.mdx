@@ -27,4 +27,4 @@ You can download `https://api.loyalty.dog/openapi.public.json` directly instead 
 
 ## What is excluded
 
-Admin, MFA, password login, signup, and API Key create/rotate/revoke are **not** in the public spec. `POST /appkeys` stays a dashboard JWT mint.
+Admin, MFA, password login, signup, and API Key create/rotate/revoke are **not** in the public spec. Dashboard API Keys creates an `ld_live_` key for a merchant with API Access. `POST /appkeys` stays a JWT mint.

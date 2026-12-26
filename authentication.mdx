@@ -1,6 +1,6 @@
 ---
 title: "Authentication"
-description: "Bearer JWT App Keys and hashed public keys (ld_live_ / ld_test_)."
+description: "Bearer JWT App Keys, hashed public keys (ld_live_ / ld_test_), and gift-card HMAC and session headers."
 keywords: ["authentication", "bearer", "JWT", "API key", "ld_live_", "ld_test_"]
 ---
 
@@ -10,7 +10,9 @@ Merchant product routes use **bearer token authentication**:
 Authorization: Bearer <secret>
 ```
 
-Two gift-card **balance-check** routes are public and take no `Authorization` header: `POST /v2/giftcards/customer/balance-check` and `POST /v2/giftcards/programs/{programId}/balance-check`. Everything else in the public schema requires a Bearer secret.
+Gift-card routes do not authenticate with a Bearer secret. Except `GET /v2/giftcards/health`, which needs no authentication, they require the Epos Now HMAC headers `X-Eposn-Signature` and `X-Eposn-Timestamp`. Some of these routes also need a signed-in session: a customer session in `X-Eposn-Customer-Token` or a merchant session in `X-Eposn-Merchant-Token`, depending on the route.
+
+Two gift-card **balance-check** routes take no `Authorization` header. Both need the Epos Now HMAC headers `X-Eposn-Signature` and `X-Eposn-Timestamp`. `POST /v2/giftcards/customer/balance-check` takes no API key, but it needs a signed-in gift-card customer session in the `X-Eposn-Customer-Token` header. Without that header it returns 401. `POST /v2/giftcards/programs/{programId}/balance-check` takes no bearer token. It needs a merchant session in `X-Eposn-Merchant-Token` or a customer session in `X-Eposn-Customer-Token`, and returns 401 without one. When Turnstile is enabled, that route also requires a Turnstile check.
 
 Production base URL: `https://api.loyalty.dog`. Public product routes are under **`/v2`**.
 
@@ -20,8 +22,8 @@ The machine-readable public schema is [`openapi.public.json`](/openapi.public.js
 
 | Kind | Shape | How you get it | Limits / freeze |
 | --- | --- | --- | --- |
-| JWT App Key | `eyJ…` three-part JWT | Dashboard [API Keys](https://app.loyalty.dog/account/appkeys). `POST /appkeys` still mints this. | 401/403/429 error responses use the `detail` body. **Not** in the hashed-key limiter. Never frozen when API Access is canceled. |
-| Hashed public key | `ld_test_…` / `ld_live_…` | **Not self-serve.** Do not POST `/appkeys` expecting `ld_*`. | Envelope errors. Per-key 429 and a per-key monthly quota. A shared per-merchant allowance is planned and is not live. Frozen with 402 `api_subscription_inactive` if API Access is canceled. |
+| JWT App Key | `eyJ…` three-part JWT | `POST /appkeys` still mints this. | 401/403/429 error responses use the `detail` body. **Not** in the hashed-key limiter. Never frozen when API Access is canceled. |
+| Hashed public key | `ld_test_…` / `ld_live_…` | Dashboard [API Keys](https://app.loyalty.dog/account/appkeys) creates an `ld_live_` key for a merchant with API Access. The create form sends `testMode: false`, so it does not create an `ld_test_` key. `POST /appkeys` does not mint `ld_*`. | Envelope errors. Per-key 429 and a per-key monthly quota. A shared per-merchant allowance is planned and is not live. Frozen with 402 `api_subscription_inactive` if API Access is canceled. |
 
 There is no public issuance API. Dashboard create/rotate/revoke are not on the public OpenAPI.
 
@@ -33,9 +35,9 @@ Merchants subscribe to **API Access** from the same [API Keys](https://app.loyal
 
 ## Scopes (`ld_*` only)
 
-JWT App Keys have implicit merchant access. A hashed key is least-privilege (default: no scopes). Typical public reads need `loyalty:read`. Gift-card redeem needs `giftcards:redeem` — `fullAccess` on a public key does **not** grant it.
+JWT App Keys have implicit merchant access. A hashed key is least-privilege (default: no scopes). Typical public reads need `loyalty:read`.
 
-Gift-card routes require Epos Now HMAC headers for JWT app keys and legacy tokens. The two public balance-check POSTs above take no bearer token.
+The scope check applies when the request sends an `ld_*` secret that resolves to a valid, unrevoked, unexpired key. Gift-card routes do not authenticate with that key. For this check, `POST`, `PUT`, `PATCH`, and `DELETE` are writes, and the other methods are reads. A gift-card write whose path ends in `/redeem` needs `giftcards:redeem`. Other gift-card writes need `giftcards:write`, including `POST /v2/giftcards/customer/balance-check`, `POST /v2/giftcards/programs/{programId}/balance-check`, and `POST /v2/giftcards/gdpr/export`. Gift-card reads need `giftcards:read`. `GET /v2/giftcards/health` needs no scope. `fullAccess` on a public key does **not** grant gift-card scopes. A request with no `ld_*` key skips this check. An unknown, revoked, or expired `ld_*` secret also skips it. JWT App Keys and `legacyToken` skip it too.
 
 Missing scope → **403** with `code: forbidden` naming the missing scope.
 
@@ -59,8 +61,8 @@ Treat tokens like passwords.
 
 | Status | Meaning | Fix |
 | --- | --- | --- |
-| `401` | Missing or invalid token | Check the `Authorization` header |
-| `403` | Missing scope or IP allowlist miss | See [Errors](/guides/errors) |
+| `401` | Missing or invalid token, HMAC headers, or session | Check the `Authorization` header. Gift-card routes except `GET /v2/giftcards/health` also need the Epos Now HMAC headers, and some need a customer or merchant session. |
+| `403` | Missing scope, IP allowlist miss, test-key live-money block, or another forbidden request | See [Errors](/guides/errors) |
 | `402` | API Access canceled (`ld_*` only) | Resume the subscription |
 | `429` | Rate-limited | Honor `Retry-After`. See [Rate limits](/guides/rate-limits) |
 

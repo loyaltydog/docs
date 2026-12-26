@@ -11,12 +11,12 @@ This guide walks you from a dashboard API Key to a working public read.
 - A LoyaltyDog merchant account and a dashboard [API Key](https://app.loyalty.dog/account/appkeys).
 - `curl` or any HTTP client.
 
-Dashboard **API Keys** are **JWTs**. The page was renamed from App Keys. Copy the token once. `POST /appkeys` is dashboard-only and still mints JWTs. Hashed `ld_test_` / `ld_live_` keys are not self-serve, and there is no public API to issue them.
+From the dashboard [API Keys](https://app.loyalty.dog/account/appkeys) page, a merchant with API Access can create an `ld_live_` hashed key. Copy the secret once. The create form sends `testMode: false`, so it does not create an `ld_test_` key. `POST /appkeys` still mints a JWT App Key. There is no public issuance API.
 
 ## 1. Set your credentials
 
 ```bash
-export LOYALTYDOG_API_KEY="paste-your-dashboard-jwt-here"
+export LOYALTYDOG_API_KEY="ld_live_your_key_here"
 export LOYALTYDOG_API_URL="https://api.loyalty.dog/v2"
 ```
 
